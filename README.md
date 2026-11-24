@@ -58,7 +58,7 @@ NEXA covers 14 areas of student life in one platform:
 13. **Search across emails, notes, tasks, and timetables** — one search across the whole platform.
 14. **Proactive notifications** — timely, non-intrusive alerts, such as a class starting in ten minutes.
 
-The interface also includes a 3D-style cockpit presentation, a timetable OCR simulator, a live bill splitter, task completion views, and a canvas-based background environment.
+The site also includes an interactive 7-stage user journey with live sandboxes, a floating assistant widget, a 3D-style cockpit presentation, a timetable OCR simulator, a live bill splitter, task completion views, and a canvas-based background environment.
 
 ## Tech Stack
 
@@ -81,10 +81,18 @@ The project is a Vite and React application.
 ```text
 NEXA/
 ├── public/
-│   ├── favicon.ico
+│   ├── ai_gem_symbol.png
+│   ├── favicon.png
 │   └── logo.png
 ├── src/
+│   ├── assets/
+│   │   ├── ai_gem_symbol.png
+│   │   └── logo.png
 │   ├── components/
+│   │   ├── shared/
+│   │   │   ├── BackgroundNetwork.jsx
+│   │   │   └── Card3D.jsx
+│   │   └── (hero, NIA, feature, journey, contact, download, and navigation sections)
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
@@ -94,7 +102,7 @@ NEXA/
 └── README.md
 ```
 
-Components include shared canvas and card components, feature showcases, architecture views, contact and download sections, and navigation and footer components.
+The components cover the hero and NIA sections, the feature showcase with interactive modals, the 7-stage user journey, contact and download sections, and navigation and footer, with shared canvas-background and 3D-card components.
 
 ## Getting Started
 
@@ -128,7 +136,7 @@ NEXA deploys as a static site. The standard build output is used on Render, Verc
 - Build command: `npm install && npm run build`
 - Publish directory: `./dist`
 
-For Render, the service is named `nexa-website` (see `render.yaml`) and uses the `main` branch. The static site rewrites all routes to `/index.html`, so client-side routing works on refresh and deep links. For Vercel and Netlify, use the platform's import flow for this repository with the same build and publish settings.
+For Render, the service is named `nexa-website` (see `render.yaml`) and uses the `main` branch. The static site rewrites all routes to `/index.html`, so client-side routing works on refresh and deep links. For Vercel and Netlify, use the platform’s import flow for this repository with the same build and publish settings.
 
 ## Contributing
 

@@ -2,8 +2,7 @@ services:
   - type: web
     name: nexa-website
     runtime: static
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
+    staticPublishPath: ./
     routes:
       - type: rewrite
         source: /*

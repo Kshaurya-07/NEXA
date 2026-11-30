@@ -1811,29 +1811,47 @@
         }, { threshold: 0.12 });
         document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 
+        /* ---------- pause marquee strips while they are off-screen ----------
+           A paused CSS animation holds its exact position and resumes seamlessly,
+           so the strips look identical whenever they are on screen — the compositor
+           just stops spending frames on the ones nobody can see. */
+        if ("IntersectionObserver" in window) {
+          var mqIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              en.target.style.animationPlayState = en.isIntersecting ? "" : "paused";
+            });
+          }, { rootMargin: "120px" });
+          document.querySelectorAll(".marquee, .eco-row").forEach(function (el) { mqIO.observe(el); });
+        }
+
         /* ---------- statement word reveal ---------- */
         var st = document.getElementById("statement");
         var words = st.textContent.trim().split(/\s+/);
         st.innerHTML = words.map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" ");
         var spans = st.querySelectorAll(".w");
-        function revealWords() {
-          var r = st.getBoundingClientRect();
-          var vh = window.innerHeight;
+        var lastLit = -1;
+        function revealWords(r, vh) {
           var p = (vh * 0.88 - r.top) / (r.height + vh * 0.25);
           p = Math.max(0, Math.min(1, p));
           var lit = Math.round(p * spans.length);
-          spans.forEach(function (s, i) { s.style.opacity = i < lit ? "1" : ""; });
+          if (lit === lastLit) return;
+          /* only the words whose state actually flipped get a style write */
+          var from = lastLit < 0 ? 0 : Math.min(lastLit, lit);
+          var to = Math.max(lastLit, lit);
+          for (var i = from; i < to; i++) spans[i].style.opacity = i < lit ? "1" : "";
+          lastLit = lit;
         }
 
         /* ---------- timeline progress ---------- */
         var tl = document.getElementById("timeline");
         var tlFill = document.getElementById("tlFill");
         var tlRows = tl.querySelectorAll(".tl-row");
-        function updateTimeline() {
-          var r = tl.getBoundingClientRect();
-          var vh = window.innerHeight;
+        var lastTlP = -1;
+        function updateTimeline(r, vh) {
           var p = (vh * 0.62 - r.top) / r.height;
           p = Math.max(0, Math.min(1, p));
+          if (Math.abs(p - lastTlP) < 0.0005) return;
+          lastTlP = p;
           tlFill.style.height = (p * 100) + "%";
           tlRows.forEach(function (row, i) {
             row.classList.toggle("lit", p >= (i + 0.4) / tlRows.length);
@@ -1843,25 +1861,47 @@
         /* ---------- 3d scroll depth: sections tilt in perspective as they travel ---------- */
         var s3dBlocks = document.querySelectorAll("section.sec, section.final, footer");
         var orbs = document.querySelectorAll(".orb");
-        function updateDepth() {
-          if (reduced) return;
+        /* One scroll frame = one read phase (every getBoundingClientRect) followed by
+           one write phase (every style change). The old order interleaved them, so the
+           browser was forced into a synchronous layout reflow between each effect —
+           the main source of scroll jank. Writes are also skipped when the rounded
+           value has not changed, so holding a steady scroll position costs nothing. */
+        function updateScrollFx() {
           var vh = window.innerHeight;
-          s3dBlocks.forEach(function (sec) {
-            var r = sec.getBoundingClientRect();
-            if (r.bottom < -260 || r.top > vh + 260) {
-              if (sec.style.transform) sec.style.transform = "";
-              return;
+          var i, r, off;
+          /* read phase */
+          var stR = st.getBoundingClientRect();
+          var tlR = tl.getBoundingClientRect();
+          var secT = [], orbT = [];
+          if (!reduced) {
+            for (i = 0; i < s3dBlocks.length; i++) {
+              r = s3dBlocks[i].getBoundingClientRect();
+              if (r.bottom < -260 || r.top > vh + 260) { secT.push(null); continue; }
+              off = (r.top + r.height / 2 - vh / 2) / vh;
+              off = Math.max(-1, Math.min(1, off));
+              secT.push("perspective(1500px) rotateX(" + (-off * 4.2).toFixed(2) + "deg)");
             }
-            var off = (r.top + r.height / 2 - vh / 2) / vh;
-            off = Math.max(-1, Math.min(1, off));
-            sec.style.transform = "perspective(1500px) rotateX(" + (-off * 4.2).toFixed(2) + "deg)";
-          });
-          orbs.forEach(function (orb) {
-            var r = orb.getBoundingClientRect();
-            if (r.bottom < -40 || r.top > vh + 40) return;
-            var off = (r.top + r.height / 2 - vh / 2) / vh;
-            orb.style.transform = "translateY(" + (off * -26).toFixed(1) + "px) translateZ(24px)";
-          });
+            for (i = 0; i < orbs.length; i++) {
+              r = orbs[i].getBoundingClientRect();
+              if (r.bottom < -40 || r.top > vh + 40) { orbT.push(undefined); continue; }
+              off = (r.top + r.height / 2 - vh / 2) / vh;
+              orbT.push("translateY(" + (off * -26).toFixed(1) + "px) translateZ(24px)");
+            }
+          }
+          /* write phase */
+          revealWords(stR, vh);
+          updateTimeline(tlR, vh);
+          if (!reduced) {
+            for (i = 0; i < s3dBlocks.length; i++) {
+              var t = secT[i] === null ? "" : secT[i];
+              if (s3dBlocks[i]._fxT !== t) { s3dBlocks[i]._fxT = t; s3dBlocks[i].style.transform = t; }
+            }
+            for (i = 0; i < orbs.length; i++) {
+              if (orbT[i] === undefined || orbs[i]._fxT === orbT[i]) continue;
+              orbs[i]._fxT = orbT[i];
+              orbs[i].style.transform = orbT[i];
+            }
+          }
         }
 
         var ticking = false;
@@ -1869,17 +1909,15 @@
           if (!ticking) {
             ticking = true;
             requestAnimationFrame(function () {
-              revealWords();
-              updateTimeline();
-              updateDepth();
+              updateScrollFx();
               ticking = false;
             });
           }
         }
         window.addEventListener("scroll", onScroll, { passive: true });
-        revealWords();
-        updateTimeline();
-        updateDepth();
+        window.addEventListener("resize", onScroll, { passive: true });
+        window.addEventListener("load", onScroll);
+        updateScrollFx();
 
         /* ---------- demo video: the real NEXA app walkthrough ---------- */
         var demoCard = document.getElementById("demoCard");
@@ -2049,12 +2087,20 @@
         /* ---------- subtle 3D tilt on value cards ---------- */
         if (window.matchMedia("(pointer: fine)").matches && !reduced) {
           document.querySelectorAll("[data-tilt]").forEach(function (card) {
+            var tiltQueued = false, tiltX = 0, tiltY = 0;
             card.addEventListener("pointermove", function (e) {
-              var r = card.getBoundingClientRect();
-              var x = (e.clientX - r.left) / r.width - 0.5;
-              var y = (e.clientY - r.top) / r.height - 0.5;
-              card.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-4px)";
-            });
+              /* coalesce pointer events into one rect read + write per frame */
+              tiltX = e.clientX; tiltY = e.clientY;
+              if (tiltQueued) return;
+              tiltQueued = true;
+              requestAnimationFrame(function () {
+                tiltQueued = false;
+                var r = card.getBoundingClientRect();
+                var x = (tiltX - r.left) / r.width - 0.5;
+                var y = (tiltY - r.top) / r.height - 0.5;
+                card.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-4px)";
+              });
+            }, { passive: true });
             card.addEventListener("pointerleave", function () { card.style.transform = ""; });
           });
         }
@@ -2126,6 +2172,30 @@
           var cRing = document.getElementById("cursorRing");
           document.body.classList.add("custom-cursor");
           var curX = -100, curY = -100, ringX = -100, ringY = -100, curShown = false;
+          var cursorRunning = false, cursorLast = 0;
+          /* Delta-time trailing: the ring closes the same fraction of the remaining
+             gap per second at 60Hz, 120Hz and 144Hz alike (a fixed per-frame lerp
+             converges almost twice as fast on a 144Hz screen). The loop also sleeps
+             once the ring has settled instead of burning a frame budget forever. */
+          function cursorFrame(now) {
+            var dt = Math.min(0.05, Math.max(0.001, (now - cursorLast) / 1000));
+            cursorLast = now;
+            var k = 1 - Math.pow(0.8, dt * 60);
+            ringX += (curX - ringX) * k;
+            ringY += (curY - ringY) * k;
+            cRing.style.transform = "translate(" + ringX + "px," + ringY + "px) translate(-50%,-50%)";
+            if (Math.abs(curX - ringX) > 0.05 || Math.abs(curY - ringY) > 0.05) {
+              requestAnimationFrame(cursorFrame);
+            } else {
+              cursorRunning = false;
+            }
+          }
+          function wakeCursor() {
+            if (cursorRunning) return;
+            cursorRunning = true;
+            cursorLast = performance.now();
+            requestAnimationFrame(cursorFrame);
+          }
           window.addEventListener("pointermove", function (e) {
             curX = e.clientX; curY = e.clientY;
             if (!curShown) {
@@ -2134,6 +2204,7 @@
               document.body.classList.add("cursor-on");
             }
             cDot.style.transform = "translate(" + curX + "px," + curY + "px) translate(-50%,-50%)";
+            wakeCursor();
           }, { passive: true });
           document.documentElement.addEventListener("mouseleave", function () {
             document.body.classList.remove("cursor-on");
@@ -2148,12 +2219,7 @@
           document.addEventListener("pointerout", function (e) {
             if (e.target.closest(clickSel)) { cRing.classList.remove("hovering"); cDot.classList.remove("hovering"); }
           });
-          (function cursorLoop() {
-            ringX += (curX - ringX) * 0.2;
-            ringY += (curY - ringY) * 0.2;
-            cRing.style.transform = "translate(" + ringX + "px," + ringY + "px) translate(-50%,-50%)";
-            requestAnimationFrame(cursorLoop);
-          })();
+          wakeCursor();
         }
 
         /* ---------- hero 3D: organic noise-displaced glossy form (Three.js) ---------- */
@@ -2162,8 +2228,9 @@
           if (!holder || typeof THREE === "undefined") return;
           var fallback = document.getElementById("heroFallback");
           try {
-            var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+            var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false });
+            var baseDpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            renderer.setPixelRatio(baseDpr);
             renderer.outputEncoding = THREE.sRGBEncoding;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.15;
@@ -2293,6 +2360,7 @@
 
             var mx = 0, my = 0, tx = 0, ty = 0;
             var viewAspect = 1;
+            var viewW = 1, viewH = 1;
             if (window.matchMedia("(pointer: fine)").matches) {
               window.addEventListener("pointermove", function (e) {
                 tx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -2300,9 +2368,9 @@
               }, { passive: true });
             }
             function size() {
-              var w = holder.clientWidth, h = holder.clientHeight;
-              renderer.setSize(w, h, false);
-              viewAspect = w / Math.max(h, 1);
+              viewW = holder.clientWidth; viewH = holder.clientHeight;
+              renderer.setSize(viewW, viewH, false);
+              viewAspect = viewW / Math.max(viewH, 1);
               camera.aspect = viewAspect;
               /* narrow portrait frames: pull the camera back so the form keeps
                  its width instead of being cropped by the tight horizontal FOV */
@@ -2310,20 +2378,65 @@
               camera.updateProjectionMatrix();
             }
             size();
-            window.addEventListener("resize", size);
+            /* coalesce resize / orientation bursts into one reflow per frame,
+               so dragging a window edge or rotating a phone never storms setSize */
+            var sizeQueued = false;
+            function queueSize() {
+              if (sizeQueued) return;
+              sizeQueued = true;
+              requestAnimationFrame(function () { sizeQueued = false; size(); });
+            }
+            window.addEventListener("resize", queueSize, { passive: true });
+            window.addEventListener("orientationchange", queueSize, { passive: true });
 
             var running = true;
             new IntersectionObserver(function (en) { running = en[0].isIntersecting; }).observe(holder);
 
-            var clock = new THREE.Clock();
-            var frame = 0;
-            (function loop() {
+            /* Adaptive resolution governor: watches the real frame times and trades
+               internal render resolution for smoothness when a device cannot hold
+               the display's cadence, then buys the sharpness back when there is
+               headroom. The picture never changes — only the render scale moves,
+               so a weak phone and a 144Hz gaming laptop each get their best fit. */
+            var dprScale = 1, perfTime = 0, perfFrames = 0;
+            function govern(dt) {
+              perfTime += dt; perfFrames++;
+              if (perfTime < 0.75) return;
+              var avgMs = (perfTime / perfFrames) * 1000;
+              perfTime = 0; perfFrames = 0;
+              var next = dprScale;
+              if (avgMs > 19) next = Math.max(0.55, dprScale - 0.15);
+              else if (avgMs < 12) next = Math.min(1, dprScale + 0.1);
+              if (next !== dprScale) {
+                dprScale = next;
+                renderer.setPixelRatio(Math.max(0.75, baseDpr * dprScale));
+                renderer.setSize(viewW, viewH, false);
+              }
+            }
+
+            /* Delta-time everywhere below: motion is integrated from real elapsed
+               time, so the form breathes, turns and follows the pointer at exactly
+               the same speed at 60Hz, 120Hz and 144Hz — and freezes cleanly while
+               the hero is off-screen instead of jumping when it returns. */
+            var lastNow = performance.now();
+            var simT = 0, morphAcc = 0;
+            (function loop(now) {
               requestAnimationFrame(loop);
+              var tNow = typeof now === "number" ? now : performance.now();
+              var dt = Math.min(0.05, Math.max(0.0001, (tNow - lastNow) / 1000));
+              lastNow = tNow;
               if (!running) return;
-              var t = clock.getElapsedTime();
-              if (!reduced && (frame++ & 1) === 0) displace(t);   /* morph at half rate — folds keep breathing, phones stay smooth */
-              mx += (tx - mx) * 0.045;
-              my += (ty - my) * 0.045;
+              simT += dt;
+              var t = simT;
+              govern(dt);
+              /* Morph on a fixed 30Hz cadence (delta-time accumulated): the noise
+                 field is sampled from absolute time, so the folds breathe at exactly
+                 the same speed as before, but the CPU vertex pass runs a quarter as
+                 often on a 120Hz screen as the old every-other-frame schedule. */
+              morphAcc += dt;
+              if (!reduced && morphAcc >= 1 / 30) { morphAcc %= 1 / 30; displace(t); }
+              var ease = 1 - Math.pow(1 - 0.045, dt * 60);
+              mx += (tx - mx) * ease;
+              my += (ty - my) * ease;
               var sc = window.scrollY || 0;
               form.rotation.x = 0.35 + Math.sin(t * 0.11) * 0.16 + my * 0.3;
               form.rotation.y = -0.5 + t * 0.09 + mx * 0.45;
@@ -2335,7 +2448,7 @@
               var s = (1.14 - Math.min(sc * 0.00022, 0.16)) * fill;
               form.scale.set(s, s, s);
               renderer.render(scene, camera);
-            })();
+            })(performance.now());
 
             canvas.classList.add("on");
             if (fallback) fallback.style.opacity = "0";
@@ -2721,6 +2834,7 @@ void main() {
           var width = 1, height = 1, raf = 0, last = performance.now();
           var time = 0, introClock = 0, visible = true, alive = true, dirty = true;
           var rippleUntil = 0, rippleLive = false, rippleClock = 0, resizePending = false;
+          var resScale = 1, pwPerfTime = 0, pwPerfFrames = 0;
           var pointer = { x: 0, y: 0, inside: false, placed: false, lastX: 0, lastY: 0, burst: 0 };
 
           function buildRipple() {
@@ -2746,7 +2860,7 @@ void main() {
           function applyResize() {
             width = Math.max(1, container.clientWidth);
             height = Math.max(1, container.clientHeight);
-            renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+            renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height))) * resScale;
             renderer.setSize(width, height);
             buildRipple();
             dirty = true;
@@ -2791,6 +2905,21 @@ void main() {
             if (!alive) return;
             var dt = Math.min(0.05, Math.max(1 / 240, (now - last) / 1000));
             last = now;
+
+            /* Adaptive resolution, same idea as the hero governor: if this layer
+               cannot hold the display's cadence, drop its internal render scale
+               until it can; restore full sharpness when there is headroom. The
+               pattern itself is resolution-independent, so nothing visibly changes
+               except that motion stays smooth on every device. */
+            pwPerfTime += dt; pwPerfFrames++;
+            if (pwPerfTime >= 0.9) {
+              var avgMs = (pwPerfTime / pwPerfFrames) * 1000;
+              pwPerfTime = 0; pwPerfFrames = 0;
+              var nextScale = resScale;
+              if (avgMs > 19) nextScale = Math.max(0.55, resScale - 0.15);
+              else if (avgMs < 12) nextScale = Math.min(1, resScale + 0.1);
+              if (nextScale !== resScale) { resScale = nextScale; resizePending = true; }
+            }
 
             var moving = !reducedMotion && S.speed !== 0;
             if (moving) time += dt * S.speed;
@@ -2870,13 +2999,24 @@ void main() {
             var y = e.clientY - rect.top;
             return { x: x, y: y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
           }
+          var moveQueued = false, moveEvent = null;
           function onPointerMove(e) {
-            var spot = locate(e);
-            pointer.x = spot.x;
-            pointer.y = spot.y;
-            if (spot.inside !== pointer.inside) pointer.placed = false;
-            pointer.inside = spot.inside;
-            if (spot.inside) start();
+            /* coalesce to one rect read per frame — pointermove can fire faster
+               than the display, and each locate() reads layout */
+            moveEvent = e;
+            if (moveQueued) return;
+            moveQueued = true;
+            requestAnimationFrame(function () {
+              moveQueued = false;
+              if (!moveEvent) return;
+              var spot = locate(moveEvent);
+              moveEvent = null;
+              pointer.x = spot.x;
+              pointer.y = spot.y;
+              if (spot.inside !== pointer.inside) pointer.placed = false;
+              pointer.inside = spot.inside;
+              if (spot.inside) start();
+            });
           }
           function onPointerDown(e) {
             var spot = locate(e);

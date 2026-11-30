@@ -1,18 +1,2974 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NEXA — Nexa Intelligent AI | Powered by NIA | Built by Team Glitchers</title>
-    <meta name="description" content="NEXA — Nexa Intelligent AI. A mobile-first AI student assistant powered by NIA (Nexa Intelligent Assistance). Built by Team Glitchers." />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <title>NEXA — Student Life, Intelligently Automated</title>
+    <meta name="description" content="NEXA is the student platform powered by NIA (Nexa Intelligent Assistance) — timetable, attendance, deadlines and money in one calm place. Built by Team Glitchers." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+      :root{
+        --bg:#f3f3f4;
+        --bg-soft:#ececef;
+        --ink:#0e0e10;
+        --ink-2:#2a2a2e;
+        --mut:#62646a;
+        --faint:#9a9ca3;
+        --card:#ffffff;
+        --soft:#eeeef0;
+        --line:rgba(14,14,16,.09);
+        --dark:#121214;
+        --dark-2:#1b1b1e;
+        --rainbow:linear-gradient(100deg,#f2b3e4 0%,#fbe9a7 22%,#c2efd2 45%,#a9cdf5 68%,#cdbcf7 88%,#f2b3e4 100%);
+        --shadow-lg:0 30px 60px -18px rgba(14,14,16,.18);
+        --shadow-md:0 18px 40px -14px rgba(14,14,16,.16);
+        --r-xl:44px;
+        --r-lg:32px;
+        --font-d:"Inter Tight",Inter,system-ui,sans-serif;
+        --font-b:Inter,system-ui,sans-serif;
+        --font-m:"JetBrains Mono",ui-monospace,monospace;
+      }
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:var(--font-b);
+        color:var(--ink);
+        background:linear-gradient(180deg,#8f8f94 0,#a9a9ad 300px,#c6c6ca 560px,#e3e3e6 800px,#f4f4f5 1080px,#f4f4f5 100%);
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+      ul,ol{padding:0;list-style:none}
+      a{color:inherit;text-decoration:none}
+      button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+      img{display:block;max-width:100%}
+      ::selection{background:#0e0e10;color:#fff}
+
+      .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+      section{position:relative}
+
+      /* ---------- reveal on scroll ---------- */
+      .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+      .rv.in{opacity:1;transform:none}
+      .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+
+      /* ---------- floating pill nav ---------- */
+      .nav{
+        position:fixed;top:18px;left:50%;transform:translateX(-50%);
+        z-index:100;display:flex;align-items:center;gap:6px;
+        max-width:calc(100vw - 24px);
+      }
+      .nav-logo{
+        width:52px;height:52px;border-radius:16px;flex:none;overflow:hidden;
+        background:linear-gradient(160deg,#3a3a3e,#17171a);
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 10px 24px -8px rgba(14,14,16,.45),0 0 18px -2px rgba(140,240,225,.35),inset 0 1px 0 rgba(255,255,255,.25);
+        transition:transform .25s;
+      }
+      .nav-logo:hover{transform:scale(1.06)}
+      .nav-logo img{width:100%;height:100%;object-fit:cover}
+      .nav-bar{
+        display:flex;align-items:center;gap:4px;
+        background:rgba(38,38,42,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        border-radius:999px;padding:5px;
+        box-shadow:0 14px 30px -10px rgba(14,14,16,.4),inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .nav-menu-btn{
+        display:flex;align-items:center;gap:9px;color:#f2f2f3;
+        font-family:var(--font-d);font-weight:600;font-size:15px;
+        padding:10px 18px;min-height:44px;border-radius:999px;
+        transition:background .25s;
+      }
+      .nav-menu-btn:hover{background:rgba(255,255,255,.1)}
+      .nav-menu-btn .bars{display:flex;flex-direction:column;gap:4px}
+      .nav-menu-btn .bars i{display:block;width:16px;height:2px;background:#f2f2f3;border-radius:2px;transition:transform .3s,opacity .3s}
+      .nav.open .nav-menu-btn .bars i:first-child{transform:translateY(3px) rotate(45deg)}
+      .nav.open .nav-menu-btn .bars i:last-child{transform:translateY(-3px) rotate(-45deg)}
+      .nav-cta{
+        display:flex;align-items:center;gap:8px;white-space:nowrap;
+        background:#fff;color:var(--ink);
+        font-family:var(--font-d);font-weight:600;font-size:15px;
+        padding:10px 20px;min-height:44px;border-radius:999px;
+        transition:transform .25s,box-shadow .25s;
+      }
+      .nav-cta:hover{transform:scale(1.03);box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+      .nav-panel{
+        display:none;
+        position:absolute;top:calc(100% + 10px);left:50%;
+        transform:translate(-50%,0);
+        background:rgba(18,18,21,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+        border:1px solid rgba(255,255,255,.14);border-radius:26px;box-shadow:0 30px 60px -18px rgba(0,0,0,.55);
+        padding:10px;min-width:250px;
+      }
+      .nav.open .nav-panel{display:block;animation:panelIn .28s cubic-bezier(.22,1,.36,1)}
+      @keyframes panelIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+      .nav-panel a{
+        display:flex;align-items:center;justify-content:space-between;gap:20px;
+        padding:11px 14px;min-height:44px;border-radius:16px;
+        font-family:var(--font-d);font-weight:600;font-size:15px;color:#f2f2f3;
+        transition:background .2s;
+      }
+      .nav-panel a:hover{background:rgba(255,255,255,.1)}
+      .nav-panel a span{font-family:var(--font-m);font-size:10px;color:#8f9096}
+
+      /* ---------- buttons ---------- */
+      .btn{
+        display:inline-flex;align-items:center;gap:10px;
+        font-family:var(--font-d);font-weight:600;font-size:16px;
+        padding:14px 26px;min-height:52px;border-radius:999px;
+        transition:transform .25s,box-shadow .25s;
+      }
+      .btn .arr{
+        width:26px;height:26px;border-radius:50%;flex:none;
+        display:flex;align-items:center;justify-content:center;
+        background:rgba(255,255,255,.16);font-size:14px;line-height:1;
+      }
+      .btn-dark{
+        color:#fff;background:linear-gradient(#141416,#141416) padding-box,var(--rainbow) border-box;
+        border:1.5px solid transparent;
+        box-shadow:0 16px 32px -12px rgba(14,14,16,.5);
+      }
+      .btn-dark:hover{transform:translateY(-2px) scale(1.02)}
+      .btn-light{
+        background:rgba(255,255,255,.75);color:var(--ink);
+        border:1px solid rgba(255,255,255,.9);
+        box-shadow:0 12px 28px -12px rgba(14,14,16,.25),inset 0 1px 0 #fff;
+        backdrop-filter:blur(8px);
+      }
+      .btn-light:hover{transform:translateY(-2px)}
+      .avatars{display:flex;align-items:center}
+      .avatars .av{
+        width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;
+        display:flex;align-items:center;justify-content:center;
+        font-family:var(--font-d);font-size:10px;font-weight:700;color:#fff;
+      }
+      .avatars .av:first-child{margin-left:0}
+
+      /* ---------- hero ---------- */
+      .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 24px 40px;overflow:hidden}
+      .hero-3d{
+        position:absolute;inset:0;width:100%;height:100%;
+        pointer-events:none;z-index:0;
+      }
+      .hero-3d img,.hero-3d canvas{position:absolute;inset:0;width:100%;height:100%}
+      .hero-3d img{
+        object-fit:cover;
+        -webkit-mask-image:radial-gradient(ellipse 80% 74% at 50% 50%,#000 58%,transparent 84%);
+        mask-image:radial-gradient(ellipse 80% 74% at 50% 50%,#000 58%,transparent 84%);
+      }
+      .hero-3d canvas{opacity:0;transition:opacity 1.2s ease}
+      .hero-3d canvas.on{opacity:1}
+      .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:900px}
+      .hero-badge{
+        display:inline-flex;align-items:center;gap:8px;
+        background:rgba(20,20,22,.72);color:#fff;backdrop-filter:blur(8px);
+        font-family:var(--font-d);font-weight:600;font-size:12px;letter-spacing:.14em;
+        padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+        box-shadow:0 10px 24px -10px rgba(14,14,16,.5);
+      }
+      .hero-badge .spark{background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:14px}
+      .hero h1{
+        font-family:var(--font-d);font-weight:700;letter-spacing:-.035em;
+        font-size:clamp(44px,8.2vw,104px);line-height:1.02;
+        margin-top:26px;
+        background:var(--rainbow);background-size:200% 100%;
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+        animation:gradShift 9s ease-in-out infinite alternate;
+        filter:drop-shadow(0 2px 14px rgba(255,255,255,.35));
+      }
+      @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+      .hero-sub{
+        margin-top:24px;max-width:600px;padding:0 12px;
+        font-size:clamp(16px,2vw,19.5px);line-height:1.55;color:#fff;font-weight:500;
+        text-shadow:0 1px 22px rgba(10,10,12,.55),0 1px 3px rgba(10,10,12,.45);
+      }
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:110px}
+      .hero-meta{margin-top:22px;font-family:var(--font-m);font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.78);text-transform:uppercase;text-shadow:0 1px 10px rgba(10,10,12,.5)}
+      .hero-meta b{color:#fff}
+
+      /* ---------- logo marquee ---------- */
+      .logo-strip{padding:26px 0 6px;overflow:hidden;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+      .marquee{display:flex;width:max-content;animation:scrollX 36s linear infinite}
+      .marquee.rev{animation:scrollXr 42s linear infinite}
+      .marquee.fast{animation-duration:30s}
+      @keyframes scrollX{to{transform:translateX(-50%)}}
+      @keyframes scrollXr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+      .logo-item{
+        display:flex;align-items:center;gap:10px;padding:0 38px;flex:none;
+        font-family:var(--font-d);font-weight:700;font-size:19px;letter-spacing:-.01em;color:#8f9096;
+      }
+      .logo-item svg{width:21px;height:21px;flex:none}
+
+      /* ---------- section scaffolding ---------- */
+      .sec{padding:110px 0 30px}
+      .sec-head{text-align:center;max-width:760px;margin:0 auto 54px;padding:0 24px}
+      .sec-label{
+        display:inline-flex;align-items:center;gap:8px;
+        background:#fff;border:1px solid var(--line);border-radius:999px;
+        padding:8px 16px;font-family:var(--font-d);font-weight:600;font-size:12px;letter-spacing:.13em;
+        box-shadow:0 6px 16px -8px rgba(14,14,16,.18);text-transform:uppercase;
+      }
+      .sec-label .num{color:var(--faint);font-weight:500}
+      .sec-label .dot{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+      .sec-head h2{
+        font-family:var(--font-d);font-weight:700;letter-spacing:-.03em;
+        font-size:clamp(36px,5.4vw,62px);line-height:1.06;margin-top:22px;
+      }
+      .sec-head p{margin-top:18px;font-size:17px;line-height:1.6;color:var(--mut)}
+
+      /* ---------- who we are ---------- */
+      .statement{
+        max-width:880px;margin:0 auto;text-align:center;padding:0 24px;
+        font-family:var(--font-d);font-weight:600;letter-spacing:-.02em;
+        font-size:clamp(26px,4.2vw,44px);line-height:1.32;
+      }
+      .statement .w{opacity:.14;transition:opacity .3s linear}
+      .demo-zone{position:relative;margin-top:74px;padding:30px 0 10px}
+      .demo-marquee{
+        position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;overflow:hidden;pointer-events:none;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+      }
+      .demo-marquee .marquee{animation-duration:30s}
+      .demo-marquee span{
+        font-family:var(--font-d);font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+        font-size:clamp(56px,9vw,118px);line-height:1;color:#c9c9cd;padding-right:48px;
+      }
+      .demo-marquee span b{color:var(--ink);font-weight:800}
+      .demo-card{
+        position:relative;z-index:2;max-width:600px;margin:0 auto;
+        background:transparent;
+        border:1px solid transparent;border-radius:56px;box-shadow:none;
+        padding:34px 30px 30px;
+      }
+      .phone{
+        width:250px;max-width:78vw;margin:0 auto;background:#0c0c0e;border-radius:38px;
+        padding:10px;box-shadow:0 30px 50px -18px rgba(14,14,16,.55),inset 0 0 0 2px #2c2c30;
+      }
+      .phone-scr{background:#f6f6f7;border-radius:30px;overflow:hidden;min-height:430px;display:flex;flex-direction:column}
+      .phone-scr-video{min-height:0;background:#000}
+      .demo-video{display:block;width:100%;aspect-ratio:576/1280;object-fit:cover;background:#000}
+      .phone{position:relative}
+      .phone-lg{
+        width:274px;max-width:84vw;
+        box-shadow:0 44px 70px -22px rgba(14,14,16,.62),inset 0 0 0 2px #2c2c30,0 0 90px -16px rgba(205,188,247,.55);
+      }
+      .demo-zone::before{
+        content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;
+        width:min(580px,94vw);height:min(580px,94vw);border-radius:50%;pointer-events:none;
+        background:radial-gradient(circle,rgba(205,188,247,.42),rgba(242,179,228,.16) 46%,transparent 68%);
+        filter:blur(10px);
+      }
+      .demo-badge{
+        position:absolute;top:-14px;right:-12px;z-index:4;transform:rotate(5deg);
+        background:var(--rainbow);color:#141416;
+        font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:.08em;
+        padding:7px 13px;border-radius:999px;
+        box-shadow:0 12px 24px -8px rgba(14,14,16,.45);
+      }
+      .phone-top{padding:16px 18px 6px;display:flex;justify-content:space-between;align-items:center}
+      .phone-top .hi{font-family:var(--font-d);font-weight:700;font-size:15px}
+      .phone-top .sub{font-size:11px;color:var(--mut)}
+      .gem{width:30px;height:30px;border-radius:10px;background:var(--dark);display:flex;align-items:center;justify-content:center;flex:none}
+      .gem svg{width:17px;height:17px}
+      .scr{padding:10px 14px 16px;display:none;flex-direction:column;gap:10px;flex:1}
+      .scr.on{display:flex}
+      .scr-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px}
+      .scr-card .k{font-family:var(--font-m);font-size:9px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+      .scr-card .v{font-family:var(--font-d);font-weight:700;font-size:14.5px;margin-top:3px}
+      .scr-card .d{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+      .ring-row{display:flex;align-items:center;gap:14px}
+      .task-row{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;padding:7px 0;border-bottom:1px dashed var(--line)}
+      .task-row:last-child{border-bottom:none}
+      .task-row .tick{width:17px;height:17px;border-radius:6px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;flex:none}
+      .task-row .tick.open{background:#fff;border:1.5px solid #cfcfd4;color:transparent}
+      .task-row .when{margin-left:auto;font-family:var(--font-m);font-size:10px;color:var(--faint)}
+      .split-row{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+      .split-row:last-child{border-bottom:none}
+      .pill-tag{display:inline-block;font-family:var(--font-m);font-size:9.5px;padding:3px 8px;border-radius:999px;background:#e9f7ee;color:#177245;font-weight:500}
+      .pill-tag.warn{background:#fdf3e3;color:#9a6a12}
+      .phone-nav{display:flex;justify-content:space-around;padding:11px 8px 14px;border-top:1px solid var(--line);background:#fff}
+      .phone-nav i{width:20px;height:20px;border-radius:6px;background:#d9d9de;display:block}
+      .phone-nav i.on{background:var(--ink)}
+      .play-btn{
+        position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;
+        width:78px;height:78px;border-radius:50%;
+        background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border:1px solid rgba(255,255,255,.85);
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 18px 36px -10px rgba(14,14,16,.35);
+        transition:transform .3s,opacity .4s;
+      }
+      .play-btn:hover{transform:translate(-50%,-50%) scale(1.07)}
+      .play-btn svg{width:26px;height:26px;margin-left:3px}
+      .demo-card.playing .play-btn{opacity:0;pointer-events:none}
+      .demo-caption{text-align:center;margin-top:20px;font-family:var(--font-m);font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+      .demo-chapters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:660px;margin:16px auto 0}
+      .chapter{
+        display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 15px;border-radius:999px;
+        background:#fff;border:1px solid var(--line);color:var(--ink);
+        font-family:var(--font-d);font-weight:600;font-size:13.5px;
+        box-shadow:0 6px 16px -10px rgba(14,14,16,.25);
+        transition:background .25s,color .25s,border-color .25s,transform .25s;
+      }
+      .chapter .ch-time{font-family:var(--font-m);font-size:11.5px;font-weight:500;letter-spacing:.04em;color:var(--faint)}
+      .chapter:hover{transform:translateY(-1px)}
+      .chapter.on{background:var(--ink);border-color:var(--ink);color:#fff}
+      .chapter.on .ch-time{color:rgba(255,255,255,.65)}
+
+      /* ---------- value cards ---------- */
+      .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+      .value-card{
+        background:#f8f8f9;border:1px solid var(--line);border-radius:48px;
+        padding:16px 16px 34px;text-align:center;
+        transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;
+        transform-style:preserve-3d;will-change:transform;
+      }
+      .value-card:hover{box-shadow:var(--shadow-md)}
+      .value-visual{
+        position:relative;border-radius:38px;height:262px;overflow:hidden;
+        background:
+          radial-gradient(120% 90% at 50% 0%,#3d3d42 0%,#17171a 55%,#0c0c0e 100%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -30px 50px rgba(0,0,0,.55);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .value-visual::before{
+        content:"";position:absolute;inset:0;
+        background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);
+        background-size:15px 15px;opacity:.5;
+      }
+      .value-visual::after{
+        content:"";position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+        width:210px;height:210px;border-radius:50%;
+        background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);
+      }
+      .orb{
+        position:relative;z-index:2;width:118px;height:118px;border-radius:50%;
+        background:radial-gradient(120% 120% at 32% 26%,#ffffff 0%,#cfcfd6 34%,#83838c 68%,#4c4c52 100%);
+        box-shadow:0 24px 44px -12px rgba(0,0,0,.65),inset 0 -14px 24px rgba(0,0,0,.35),inset 0 10px 18px rgba(255,255,255,.75),0 0 0 12px rgba(255,255,255,.05),0 0 60px rgba(255,255,255,.14);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .orb svg{width:46px;height:46px}
+      .value-num{
+        position:relative;z-index:3;margin:-19px auto 0;width:44px;height:38px;
+        background:#26262a;color:#fff;border-radius:12px 12px 0 0;
+        display:flex;align-items:center;justify-content:center;
+        font-family:var(--font-d);font-weight:700;font-size:15px;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      .value-card h3{font-family:var(--font-d);font-weight:700;font-size:21px;letter-spacing:-.015em;margin-top:16px;padding:0 14px}
+      .value-card p{margin-top:9px;font-size:15px;line-height:1.55;color:var(--mut);padding:0 20px}
+
+      /* ---------- capabilities bento ---------- */
+      .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+      .b-card{
+        background:#f8f8f9;border:1px solid var(--line);border-radius:38px;
+        padding:28px;overflow:hidden;position:relative;
+        transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;
+      }
+      .b-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+      .b-card h3{font-family:var(--font-d);font-weight:700;font-size:18.5px;letter-spacing:-.015em;line-height:1.3}
+      .b-card h3 span{font-weight:500;color:var(--mut)}
+      .b-checks{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+      .b-checks li{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--ink-2);font-weight:500}
+      .b-checks li::before{content:"✓";font-size:12px;color:var(--faint)}
+      .b-span2{grid-column:span 2}
+      .b-tall{grid-row:span 2}
+      .flow{margin-top:26px;display:flex;flex-direction:column;align-items:center}
+      .flow-core{
+        width:92px;height:92px;border-radius:50%;background:#fff;
+        box-shadow:0 14px 30px -10px rgba(14,14,16,.25),inset 0 0 0 1px var(--line);
+        display:flex;align-items:center;justify-content:center;position:relative;z-index:2;
+      }
+      .flow-core::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 40deg,#f2b3e4,#fbe9a7,#c2efd2,#a9cdf5,#cdbcf7,#f2b3e4);z-index:-1;opacity:.85;animation:spin 14s linear infinite}
+      .flow-core::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:#fff;z-index:-1}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .flow-core svg{width:40px;height:40px}
+      .flow-lines{width:78%;height:44px}
+      .flow-nodes{display:flex;justify-content:space-between;width:100%;gap:8px}
+      .flow-node{
+        flex:1;max-width:86px;aspect-ratio:1;border-radius:22px;
+        background:linear-gradient(160deg,#3c3c41,#17171a);color:#fff;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 14px 26px -10px rgba(14,14,16,.5),inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      .flow-node svg{width:26px;height:26px}
+      .flow-node.light{background:linear-gradient(160deg,#ffffff,#e3e3e6);color:#55565c;box-shadow:0 10px 20px -10px rgba(14,14,16,.25),inset 0 1px 0 #fff}
+      .chat{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+      .chat-row{display:flex;gap:8px;align-items:flex-end}
+      .chat-row.me{justify-content:flex-end}
+      .chat-av{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;font-family:var(--font-d)}
+      .bubble{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.45;font-weight:500}
+      .bubble.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+      .bubble.me{background:#17171a;color:#fff;border-bottom-right-radius:6px}
+      .bubble .lat{display:block;margin-top:5px;font-family:var(--font-m);font-size:9.5px;color:#8f9096}
+      .distill{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+      .distill .from{font-size:12.5px;color:var(--faint);line-height:1.5;text-decoration:line-through;text-decoration-color:rgba(14,14,16,.3)}
+      .distill .to{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+      .distill .to li{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:baseline}
+      .distill .to li::before{content:"→";color:#b08fd8}
+      .chart-box{margin-top:16px}
+      .chart-tag{
+        display:inline-block;background:#fff;border:1px solid var(--line);border-radius:8px;
+        font-family:var(--font-m);font-size:10.5px;padding:4px 9px;box-shadow:0 6px 14px -6px rgba(14,14,16,.25);
+      }
+      .orbit-box{position:relative;height:170px;margin-top:8px}
+      .orbit-box .ring{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);border:1.5px solid #dcdce0;border-radius:50%}
+      .orbit-ic{position:absolute;width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#3c3c41,#17171a);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -8px rgba(14,14,16,.5)}
+      .orbit-ic svg{width:18px;height:18px}
+      .orbit-glow{position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);width:190px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(205,188,247,.55),rgba(242,179,228,.25) 55%,transparent 72%);filter:blur(6px)}
+      .ability-strip{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:26px}
+      .ability-strip li{display:flex}
+      .ability-btn{
+        background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 17px;min-height:38px;
+        display:flex;align-items:center;font-family:var(--font-d);font-weight:600;font-size:13.5px;color:var(--ink-2);
+        box-shadow:0 5px 12px -6px rgba(14,14,16,.14);
+        transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s;
+      }
+      .ability-btn:hover{transform:translateY(-2px)}
+      .ability-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+      .ability-btn.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 12px 22px -9px rgba(14,14,16,.5)}
+
+      /* ---------- ability phone preview ---------- */
+      .ability-preview{
+        display:grid;grid-template-columns:280px 1fr;gap:52px;align-items:center;
+        max-width:920px;margin:52px auto 4px;text-align:left;
+      }
+      .ability-phone{margin:0 auto}
+      .ability-scr{padding:10px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+      .ability-scr.swap{animation:scrIn .45s cubic-bezier(.22,1,.36,1)}
+      @keyframes scrIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+      .ability-num{font-family:var(--font-m);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+      .ability-detail h3{font-family:var(--font-d);font-weight:700;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.02em;margin-top:10px}
+      .ability-detail p{margin-top:12px;font-size:16px;line-height:1.6;color:var(--mut);max-width:470px}
+      .ability-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+      .ability-chips span{font-family:var(--font-m);font-size:10.5px;letter-spacing:.05em;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink-2)}
+      .ability-hint{margin-top:22px;font-size:13.5px;line-height:1.55;color:var(--faint);max-width:470px}
+      @media (max-width:680px){
+        .ability-preview{grid-template-columns:1fr;gap:32px;text-align:center}
+        .ability-detail p,.ability-hint{margin-left:auto;margin-right:auto}
+        .ability-chips{justify-content:center}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .ability-scr.swap{animation:none}
+      }
+      .duo{display:grid;grid-template-columns:5fr 7fr;gap:18px;margin-top:18px}
+      .cta-card{
+        border-radius:38px;padding:34px;position:relative;overflow:hidden;min-height:300px;
+        display:flex;flex-direction:column;justify-content:flex-end;
+        background:linear-gradient(130deg,#f6d9f2 0%,#fdeec0 26%,#d3f2dd 50%,#bcd7f8 76%,#9db9f2 100%);
+      }
+      .cta-card h3{font-family:var(--font-d);font-weight:700;font-size:27px;letter-spacing:-.02em;line-height:1.2;max-width:340px}
+      .cta-card p{margin-top:10px;font-size:15px;line-height:1.55;color:#3c3d42;max-width:360px}
+      .cta-card .btn{align-self:flex-start;margin-top:22px}
+      .cta-orb{
+        position:absolute;top:26px;left:30px;width:64px;height:64px;border-radius:50%;
+        background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);
+        display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);
+      }
+      .cta-orb svg{width:28px;height:28px}
+      .secure-card{background:#f8f8f9;border:1px solid var(--line);border-radius:38px;padding:30px}
+      .secure-card h3{font-family:var(--font-d);font-weight:700;font-size:21px;letter-spacing:-.015em}
+      .secure-card h3 span{color:var(--mut);font-weight:500}
+      .secure-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+      .secure-tile{
+        border-radius:24px;padding:20px 10px 16px;text-align:center;color:#fff;
+        background:linear-gradient(180deg,#43434a 0%,#232327 58%,#141416 100%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -18px 28px rgba(0,0,0,.5),0 14px 26px -12px rgba(14,14,16,.45);
+      }
+      .secure-tile .ic{
+        width:52px;height:52px;margin:0 auto 12px;border-radius:16px;
+        background:linear-gradient(160deg,#5a5a61,#2b2b30);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 16px -6px rgba(0,0,0,.6);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .secure-tile .ic svg{width:25px;height:25px}
+      .secure-tile p{font-family:var(--font-d);font-weight:600;font-size:13px;line-height:1.35}
+
+      /* ---------- process timeline ---------- */
+      .timeline{position:relative;max-width:1020px;margin:0 auto;padding:10px 24px 0}
+      .tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:#e2e2e6;border-radius:2px}
+      .tl-fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(180deg,#f2b3e4,#a9cdf5,#c2efd2);border-radius:2px}
+      .tl-row{position:relative;display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;margin-bottom:26px}
+      .tl-node{
+        grid-column:2;justify-self:center;width:34px;height:34px;border-radius:11px;z-index:2;
+        background:#fff;border:1.5px solid #e0e0e4;display:flex;align-items:center;justify-content:center;
+        transition:background .4s,border-color .4s,box-shadow .4s;
+      }
+      .tl-node i{width:9px;height:9px;border-radius:50%;background:#c9c9cd;transition:background .4s}
+      .tl-row.lit .tl-node{background:var(--dark);border-color:var(--dark);box-shadow:0 0 0 5px rgba(205,188,247,.35),0 10px 20px -8px rgba(14,14,16,.5)}
+      .tl-row.lit .tl-node i{background:#fff}
+      .tl-card{
+        background:#f8f8f9;border:1px solid var(--line);border-radius:30px;padding:24px 26px;
+        display:flex;gap:18px;align-items:flex-start;
+      }
+      .tl-row .side-l{grid-column:1}
+      .tl-row .side-r{grid-column:3}
+      .tl-row .txt-l{text-align:right;align-self:center;padding-right:6px}
+      .tl-row .txt-r{text-align:left;align-self:center;padding-left:6px}
+      .tl-ic{
+        width:64px;height:64px;border-radius:20px;flex:none;
+        background:linear-gradient(160deg,#3c3c41,#17171a);color:#fff;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 14px 26px -10px rgba(14,14,16,.5),inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      .tl-ic.light{background:linear-gradient(160deg,#ffffff,#e6e6e9);color:var(--ink);box-shadow:0 12px 22px -10px rgba(14,14,16,.3),inset 0 1px 0 #fff}
+      .tl-ic svg{width:28px;height:28px}
+      .tl-num{font-family:var(--font-m);font-size:11px;color:var(--faint);background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+      .tl-txt h3{font-family:var(--font-d);font-weight:700;font-size:19px;letter-spacing:-.015em}
+      .tl-txt p{margin-top:5px;font-size:14.5px;line-height:1.55;color:var(--mut)}
+
+      /* ---------- case studies ---------- */
+      .case-zone{position:relative;max-width:1060px;margin:0 auto;padding:0 24px}
+      .case-view{overflow:hidden;border-radius:52px}
+      .case-track{display:flex;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+      .case-slide{
+        flex:0 0 100%;display:grid;grid-template-columns:1fr 1.15fr;gap:0;
+        background:#f8f8f9;border:1px solid var(--line);border-radius:52px;overflow:hidden;
+      }
+      .case-img{position:relative;min-height:380px}
+      .case-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .case-body{padding:44px 44px 38px;display:flex;flex-direction:column}
+      .case-brand{display:flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:16px}
+      .case-brand svg{width:20px;height:20px}
+      .case-body h3{font-family:var(--font-d);font-weight:700;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.18;margin-top:20px}
+      .case-body>p{margin-top:13px;font-size:15.5px;line-height:1.6;color:var(--mut)}
+      .case-stats{display:flex;gap:34px;margin-top:auto;padding-top:30px;flex-wrap:wrap}
+      .case-stats .st b{display:block;font-family:var(--font-d);font-weight:700;font-size:29px;letter-spacing:-.02em}
+      .case-stats .st span{font-size:13px;color:var(--mut)}
+      .case-arrow{
+        position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+        width:50px;height:50px;border-radius:50%;background:var(--dark);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-size:19px;
+        box-shadow:0 14px 28px -10px rgba(14,14,16,.55);transition:transform .25s;
+      }
+      .case-arrow:hover{transform:translateY(-50%) scale(1.08)}
+      .case-arrow.prev{left:-8px}.case-arrow.next{right:-8px}
+      .case-dots{display:flex;gap:8px;justify-content:center;margin-top:24px}
+      .case-dots button{width:9px;height:9px;min-height:9px;border-radius:99px;background:#cfcfd4;transition:width .35s,background .35s;padding:0}
+      .case-dots button.on{width:30px;background:var(--ink)}
+      .case-cta{display:flex;justify-content:center;margin-top:28px}
+
+      /* ---------- integrations ---------- */
+      .eco{position:relative;padding:16px 0 6px;overflow:hidden;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+        mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+      .eco-row{display:flex;width:max-content;animation:scrollX 44s linear infinite;margin-bottom:14px}
+      .eco-row.r2{animation:scrollXr 50s linear infinite}
+      .eco-row.r3{animation-duration:47s}
+      .eco-chip{
+        display:flex;align-items:center;gap:12px;flex:none;margin-right:14px;
+        background:#f8f8f9;border:1px solid var(--line);border-radius:20px;padding:16px 22px;
+        font-family:var(--font-d);font-weight:600;font-size:16.5px;color:#3c3d42;
+      }
+      .eco-chip svg{width:24px;height:24px;flex:none}
+      .eco-center{
+        position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+        width:172px;height:172px;border-radius:50%;
+        background:radial-gradient(120% 120% at 34% 26%,#4a4a51,#17171a 62%,#0b0b0d);
+        box-shadow:0 30px 60px -16px rgba(14,14,16,.6),inset 0 1px 0 rgba(255,255,255,.3),0 0 0 14px rgba(244,244,245,.65),0 0 90px rgba(205,188,247,.5);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#fff;
+        font-family:var(--font-d);font-weight:600;font-size:13.5px;text-align:center;padding:14px;
+        transition:transform .3s;
+      }
+      .eco-center:hover{transform:translate(-50%,-50%) scale(1.05)}
+      .eco-center svg{width:36px;height:36px}
+      .eco-cap{text-align:center;max-width:600px;margin:26px auto 0;padding:0 24px;font-size:16.5px;line-height:1.6;color:var(--mut)}
+
+      /* ---------- testimonials ---------- */
+      .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .testi{
+        background:#fff;border:1px solid var(--line);border-radius:36px;padding:30px;
+        display:flex;flex-direction:column;gap:18px;
+        transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;
+      }
+      .testi:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+      .stars{display:flex;gap:3px}
+      .stars svg{width:16px;height:16px}
+      .testi blockquote{font-family:var(--font-d);font-weight:500;font-size:17px;line-height:1.55;letter-spacing:-.01em}
+      .testi-who{display:flex;align-items:center;gap:12px;margin-top:auto}
+      .testi-who .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-d);font-weight:700;font-size:14px;flex:none}
+      .testi-who b{display:block;font-family:var(--font-d);font-size:15px}
+      .testi-who span{font-size:13px;color:var(--mut)}
+
+      /* ---------- pricing ---------- */
+      .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+      .price-card{
+        background:#fff;border:1px solid var(--line);border-radius:40px;padding:34px 30px;
+        display:flex;flex-direction:column;
+        transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;
+      }
+      .price-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+      .price-card.featured{
+        background:linear-gradient(170deg,#26262b,#101012);color:#fff;border-color:#26262b;
+        box-shadow:0 34px 60px -20px rgba(14,14,16,.5);
+      }
+      .price-tag{font-family:var(--font-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+      .price-card.featured .price-tag{color:#b9b9c0}
+      .price-amt{font-family:var(--font-d);font-weight:800;font-size:52px;letter-spacing:-.03em;margin-top:14px}
+      .price-amt small{font-size:16px;font-weight:600;color:var(--mut)}
+      .price-card.featured .price-amt small{color:#b9b9c0}
+      .price-desc{margin-top:8px;font-size:15px;line-height:1.55;color:var(--mut)}
+      .price-card.featured .price-desc{color:#c6c6cc}
+      .price-list{margin-top:24px;display:flex;flex-direction:column;gap:11px;flex:1}
+      .price-list li{display:flex;gap:10px;font-size:14.5px;font-weight:500;align-items:flex-start;line-height:1.45}
+      .price-list li::before{content:"✓";flex:none;width:19px;height:19px;border-radius:50%;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:11px;margin-top:1px}
+      .price-card.featured .price-list li::before{background:rgba(255,255,255,.16);color:#fff}
+      .price-card .btn{justify-content:center;margin-top:28px}
+      .btn-ghost{background:var(--soft);color:var(--ink)}
+      .btn-ghost:hover{transform:translateY(-2px)}
+      .btn-white{background:#fff;color:var(--ink)}
+      .btn-white:hover{transform:translateY(-2px)}
+
+      /* ---------- team ---------- */
+      .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .team-card{
+        background:#fff;border:1px solid var(--line);border-radius:40px;padding:34px 28px;text-align:center;
+        transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s;
+      }
+      .team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+      .team-av{
+        width:104px;height:104px;margin:0 auto;border-radius:50%;position:relative;
+        display:flex;align-items:center;justify-content:center;
+        font-family:var(--font-d);font-weight:800;font-size:32px;color:#fff;
+        box-shadow:0 20px 36px -12px rgba(14,14,16,.45),inset 0 2px 0 rgba(255,255,255,.35);
+      }
+      .team-av::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 120deg,#f2b3e4,#fbe9a7,#c2efd2,#a9cdf5,#cdbcf7,#f2b3e4);z-index:-1;opacity:.8}
+      .team-card h3{font-family:var(--font-d);font-weight:700;font-size:21px;letter-spacing:-.015em;margin-top:22px}
+      .team-role{margin-top:5px;font-size:14px;color:var(--mut);font-weight:500}
+      .team-focus{margin-top:14px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+      .team-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--soft);font-family:var(--font-d);font-weight:600;font-size:13.5px;transition:background .25s}
+      .team-link:hover{background:#e2e2e6}
+
+      /* ---------- faq ---------- */
+      .faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:0 24px}
+      .faq{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:box-shadow .3s}
+      .faq.open{box-shadow:var(--shadow-md)}
+      .faq-q{
+        width:100%;display:flex;align-items:center;gap:16px;text-align:left;
+        padding:20px 24px;min-height:60px;
+        font-family:var(--font-d);font-weight:600;font-size:16.5px;letter-spacing:-.01em;
+      }
+      .faq-q .n{font-family:var(--font-m);font-size:12px;color:var(--faint);flex:none}
+      .faq-q .x{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform .35s}
+      .faq.open .faq-q .x{transform:rotate(45deg)}
+      .faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
+      .faq-a p{padding:0 24px 22px 64px;font-size:15px;line-height:1.65;color:var(--mut)}
+      .faq-more{text-align:center;margin-top:30px;font-size:15.5px;color:var(--mut)}
+      .faq-more a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+      /* ---------- final cta + footer ---------- */
+      .final{padding:110px 0 0}
+      .final-card{
+        position:relative;border-radius:52px;overflow:hidden;text-align:center;
+        padding:84px 30px 76px;color:#fff;background:#0b0b0d;
+      }
+      .final-card img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+      .final-card::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 40%,transparent 30%,rgba(11,11,13,.88) 100%)}
+      .final-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+      .final-in h2{font-family:var(--font-d);font-weight:700;letter-spacing:-.03em;font-size:clamp(34px,5.4vw,58px);line-height:1.08;max-width:640px}
+      .final-in p{margin-top:16px;font-size:16.5px;line-height:1.6;color:#cfcfd6;max-width:480px}
+      .final-in .btn{margin-top:30px}
+      .final-meta{margin-top:20px;font-family:var(--font-m);font-size:11px;letter-spacing:.12em;color:#9a9ca3;text-transform:uppercase}
+      footer{padding:70px 0 34px}
+      .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+      .foot-brand{max-width:320px}
+      .foot-brand .fb-row{display:flex;align-items:center;gap:11px;font-family:var(--font-d);font-weight:800;font-size:21px;letter-spacing:.22em}
+      .foot-brand p{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--mut)}
+      .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+      .foot-col h4{font-family:var(--font-m);font-size:11px;letter-spacing:.15em;color:var(--faint);text-transform:uppercase;font-weight:500}
+      .foot-col ul{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+      .foot-col a{display:inline-flex;padding:6px 0;min-height:32px;align-items:center;font-size:15px;font-weight:500;color:var(--ink-2)}
+      .foot-col a:hover{text-decoration:underline;text-underline-offset:4px}
+      .foot-word{
+        margin-top:56px;text-align:center;font-family:var(--font-d);font-weight:800;
+        font-size:clamp(90px,19vw,250px);line-height:.95;letter-spacing:.06em;
+        background:linear-gradient(180deg,#d7d7db,#f3f3f4 78%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+        user-select:none;
+      }
+      .foot-base{
+        margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
+        display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+        font-size:13.5px;color:var(--mut);
+      }
+
+      /* ---------- reference-match overrides ---------- */
+      .nav-scrim{
+        position:fixed;inset:0;z-index:99;
+        background:rgba(238,238,240,.28);
+        backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);
+        opacity:0;pointer-events:none;transition:opacity .35s ease;
+      }
+      .nav-scrim.on{opacity:1;pointer-events:auto}
+
+      .faq.open{
+        border:1.5px solid transparent;
+        background:linear-gradient(#fff,#fff) padding-box,var(--rainbow) border-box;
+      }
+
+      .testi-grid{display:block;columns:3 290px;column-gap:20px}
+      .testi{margin-bottom:20px;break-inside:avoid;width:100%}
+      .testi blockquote::before{
+        content:"\201C";display:block;
+        font-family:Georgia,"Times New Roman",serif;font-size:54px;line-height:.6;
+        color:var(--ink);margin-bottom:14px;
+      }
+      .testi-video{
+        position:relative;padding:0;overflow:hidden;border:none;background:#0c0c0e;color:#fff;
+        min-height:380px;display:flex;align-items:flex-end;
+      }
+      .testi-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+      .testi-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(5,5,7,.82))}
+      .tv-play{
+        position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+        width:64px;height:64px;border-radius:50%;
+        background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,.85);
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 16px 32px -10px rgba(0,0,0,.5);
+      }
+      .tv-play svg{width:22px;height:22px;margin-left:3px}
+      .tv-cap{position:relative;z-index:2;padding:24px}
+      .tv-cap b{display:block;font-family:var(--font-d);font-weight:700;font-size:18px;letter-spacing:-.015em}
+      .tv-cap span{display:block;margin-top:5px;font-size:13.5px;color:#cfcfd6}
+
+      .price-toggle{
+        display:flex;justify-content:center;margin-bottom:30px;
+      }
+      .price-toggle .tg{
+        display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;
+        box-shadow:0 8px 20px -10px rgba(14,14,16,.2);
+      }
+      .price-toggle button{
+        font-family:var(--font-d);font-weight:600;font-size:14.5px;color:var(--mut);
+        padding:10px 22px;min-height:44px;border-radius:999px;transition:background .25s,color .25s;
+      }
+      .price-toggle button.on{background:var(--ink);color:#fff}
+      .price-grid{grid-template-columns:1fr 1fr;max-width:900px;margin:0 auto}
+      .pop-badge{
+        display:inline-block;margin-left:10px;vertical-align:middle;
+        background:var(--rainbow);color:#141416;
+        font-family:var(--font-d);font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:none;
+        padding:5px 12px;border-radius:999px;
+      }
+      .price-banner{
+        max-width:900px;margin:22px auto 0;border-radius:40px;padding:38px 40px;
+        background:linear-gradient(120deg,#f6d9f2 0%,#fdeec0 28%,#d3f2dd 52%,#bcd7f8 78%,#cdbcf7 100%);
+        display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+        box-shadow:0 24px 44px -20px rgba(14,14,16,.3);
+      }
+      .price-banner .pb-ic{
+        width:62px;height:62px;border-radius:50%;flex:none;
+        background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);
+        display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);
+      }
+      .price-banner .pb-ic svg{width:27px;height:27px}
+      .price-banner h3{font-family:var(--font-d);font-weight:700;font-size:24px;letter-spacing:-.02em}
+      .price-banner p{margin-top:6px;font-size:15px;line-height:1.55;color:#3c3d42;max-width:430px}
+      .price-banner .btn{margin-left:auto}
+
+      .team-nav{display:flex;gap:10px;justify-content:flex-end;max-width:1240px;margin:0 auto 18px;padding:0 24px}
+      .team-nav button{
+        width:50px;height:50px;border-radius:50%;background:var(--dark);color:#fff;
+        display:flex;align-items:center;justify-content:center;font-size:19px;
+        box-shadow:0 14px 28px -10px rgba(14,14,16,.55);transition:transform .25s;
+      }
+      .team-nav button:hover{transform:scale(1.08)}
+      .team-grid{
+        display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+        padding:6px 24px 18px;scrollbar-width:none;
+      }
+      /* centre the card row when it fits: auto margins split the leftover
+         space evenly on both sides; when the row overflows on narrow
+         screens the margins collapse to 0 and it scrolls from the first
+         card exactly as before. Kunal's featured card stays in the middle. */
+      .team-grid>.team-card:first-child{margin-left:auto}
+      .team-grid>.team-card:last-child{margin-right:auto}
+      .team-grid::-webkit-scrollbar{display:none}
+      .team-card{
+        flex:0 0 302px;scroll-snap-align:start;
+        background:transparent;border:none;border-radius:0;padding:0;text-align:left;
+      }
+      .team-card:hover{transform:none;box-shadow:none}
+      .team-av{
+        width:100%;height:340px;margin:0;border-radius:38px;
+        font-size:64px;letter-spacing:.02em;
+        box-shadow:0 26px 44px -16px rgba(14,14,16,.5),inset 0 2px 0 rgba(255,255,255,.3);
+      }
+      .team-av::after{inset:-6px;opacity:.55;border-radius:44px}
+      .team-card h3{margin-top:20px;font-size:20px}
+      .team-role{margin-top:3px}
+
+      /* ---------- featured member (Kunal) ---------- */
+      .team-grid{padding-top:24px}
+      .team-card.featured{
+        flex-basis:330px;position:relative;
+        background:linear-gradient(165deg,#26262b 0%,#101012 70%);
+        border-radius:46px;padding:20px 20px 30px;color:#f4f4f5;
+        box-shadow:0 38px 64px -20px rgba(14,14,16,.6),0 0 0 1.5px rgba(255,255,255,.08),0 0 70px -18px rgba(205,188,247,.55);
+        transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s;
+      }
+      .team-card.featured::before{
+        content:"";position:absolute;inset:0;border-radius:46px;padding:1.5px;
+        background:var(--rainbow);
+        -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+        -webkit-mask-composite:xor;mask-composite:exclude;
+        pointer-events:none;
+      }
+      .team-card.featured:hover{
+        transform:translateY(-6px);
+        box-shadow:0 46px 72px -20px rgba(14,14,16,.65),0 0 0 1.5px rgba(255,255,255,.1),0 0 90px -14px rgba(205,188,247,.7);
+      }
+      .team-badge{
+        position:absolute;top:-15px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;
+        background:var(--rainbow);color:#141416;
+        font-family:var(--font-d);font-weight:700;font-size:12px;letter-spacing:.05em;
+        padding:8px 18px;border-radius:999px;
+        box-shadow:0 12px 26px -8px rgba(14,14,16,.5);
+      }
+      .team-card.featured .team-av{
+        height:308px;border-radius:32px;font-size:72px;
+        box-shadow:0 24px 40px -14px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.35);
+      }
+      .team-card.featured .team-av::after{opacity:1;border-radius:38px}
+      .team-card.featured h3{font-size:24px;color:#fff;margin-top:22px}
+      .team-card.featured .team-role{
+        font-weight:600;
+        background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .team-card.featured .team-focus{color:#c9c9cf}
+      .team-card.featured .team-link{background:rgba(255,255,255,.12);color:#fff}
+      .team-card.featured .team-link:hover{background:rgba(255,255,255,.22)}
+
+      .case-more{
+        display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+        margin-top:18px;font-family:var(--font-d);font-weight:600;font-size:14.5px;color:var(--ink);
+      }
+      .case-more .cm-arr{
+        width:26px;height:26px;border-radius:50%;background:var(--soft);
+        display:flex;align-items:center;justify-content:center;font-size:13px;
+        transition:background .25s,transform .25s;
+      }
+      .case-more:hover .cm-arr{background:var(--ink);color:#fff;transform:translateX(3px)}
+
+      .final-card img.bg{filter:blur(16px) saturate(1.15);transform:scale(1.18);opacity:.6}
+      .final-in{
+        background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+        border-radius:38px;padding:52px 34px;max-width:660px;margin:0 auto;
+        backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        box-shadow:0 30px 60px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22);
+      }
+      .spin-badge{
+        position:absolute;top:28px;right:28px;z-index:3;width:106px;height:106px;
+        animation:spin 18s linear infinite;pointer-events:none;
+      }
+      .spin-badge svg{width:100%;height:100%}
+      .spin-badge text{font-family:var(--font-d);font-weight:600;font-size:9.2px;letter-spacing:2.6px;fill:#fff}
+      .spin-badge .sb-star{
+        position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+        font-size:19px;color:#fff;animation:spin 18s linear infinite reverse;
+      }
+
+      footer{background:#0a0a0c;color:#e9e9ec}
+      .foot-brand p{color:#a3a4ab}
+      .foot-col h4{color:#75767e}
+      .foot-col a{color:#d8d8dc}
+      .foot-social{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+      .foot-social a{
+        display:inline-flex;align-items:center;gap:8px;min-height:40px;
+        padding:9px 16px;border-radius:999px;
+        border:1px solid rgba(255,255,255,.18);color:#e9e9ec;
+        font-family:var(--font-d);font-weight:600;font-size:13.5px;
+        transition:background .25s,border-color .25s;
+      }
+      .foot-social a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+      .foot-social svg{width:16px;height:16px}
+      .foot-word-wrap{overflow:hidden;height:clamp(82px,16.5vw,216px);margin-top:48px;padding-bottom:0;position:relative}
+      .foot-word{
+        margin-top:0;transform:translateY(6%);position:relative;
+        background:var(--rainbow);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      /* PatternWaves clipped to the NEXA letter shapes (mask built in JS from the real word) */
+      .foot-word-pw{z-index:2;opacity:0;transition:opacity .6s ease}
+      .foot-word-pw.masked{opacity:1}
+      .foot-base{border-top:1px solid rgba(255,255,255,.13);color:#8f9096}
+
+      @media (prefers-reduced-motion:reduce){
+        .spin-badge,.spin-badge .sb-star{animation:none}
+      }
+
+      /* ---------- 3d scroll depth (JS-driven tilt) ---------- */
+      section.sec, section.final, footer{transform-origin:50% 50%}
+
+      /* ---------- custom cursor: native arrow fully replaced (fine pointers / PC only) ---------- */
+      @media (pointer:fine){
+        body.custom-cursor,body.custom-cursor *{cursor:none !important}
+      }
+      .cursor-dot,.cursor-ring{
+        position:fixed;top:0;left:0;z-index:300;pointer-events:none;border-radius:50%;
+        opacity:0;transition:opacity .35s ease;will-change:transform;
+      }
+      .cursor-dot{
+        width:7px;height:7px;background:var(--ink);
+        box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 10px rgba(14,14,16,.35);
+        transition:opacity .35s ease,width .22s ease,height .22s ease,background-color .22s ease,box-shadow .22s ease;
+      }
+      .cursor-dot.hovering{
+        width:5px;height:5px;background:#fff;
+        box-shadow:0 0 0 1.5px rgba(14,14,16,.65),0 0 14px rgba(205,188,247,.8),0 0 22px rgba(169,205,245,.55);
+      }
+      .cursor-ring{
+        width:38px;height:38px;
+        border:1.5px solid rgba(14,14,16,.5);
+        box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 16px rgba(205,188,247,.28),0 0 30px rgba(169,205,245,.16);
+        transition:opacity .35s ease,width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,background-color .25s ease,box-shadow .3s ease;
+        animation:cursorPulse 2.6s ease-in-out infinite;
+      }
+      .cursor-ring::after{
+        content:"";position:absolute;inset:-7px;border-radius:50%;z-index:-1;
+        background:var(--rainbow);opacity:.38;filter:blur(11px);
+        transition:opacity .3s ease;
+      }
+      @keyframes cursorPulse{
+        0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 16px rgba(205,188,247,.28),0 0 0 0 rgba(205,188,247,.32)}
+        50%{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 22px rgba(205,188,247,.4),0 0 0 9px rgba(205,188,247,0)}
+      }
+      body.cursor-on .cursor-dot{opacity:1}
+      body.cursor-on .cursor-ring{opacity:.95}
+      .cursor-ring.hovering{
+        width:64px;height:64px;
+        border:1.5px solid transparent;
+        background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) padding-box,var(--rainbow) border-box;
+        box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 26px rgba(205,188,247,.6),0 0 48px rgba(242,179,228,.35);
+      }
+      .cursor-ring.hovering::after{opacity:.65}
+      .cursor-ring.press{width:25px;height:25px}
+      .cursor-ring.press::after{opacity:.8}
+      @media (pointer:coarse){
+        .cursor-dot,.cursor-ring{display:none}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .cursor-dot,.cursor-ring{display:none}
+        .cursor-ring{animation:none}
+      }
+
+      /* ---------- PatternWaves background layers (React Bits port) ---------- */
+      .pw-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+      .pw-layer canvas{display:block;width:100%;height:100%}
+      footer{position:relative}
+      footer .wrap{position:relative;z-index:1}
+
+      /* ---------- NEXA owl logo placements ---------- */
+      .gem{overflow:hidden}
+      .gem img{width:100%;height:100%;object-fit:cover}
+      .hero-logo{
+        width:96px;height:96px;border-radius:26px;margin-bottom:26px;object-fit:cover;
+        box-shadow:0 24px 44px -14px rgba(5,10,14,.65),0 0 44px -6px rgba(140,240,225,.45),0 0 70px -10px rgba(255,190,150,.35);
+        animation:logoFloat 7s ease-in-out infinite alternate;
+      }
+      @keyframes logoFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+      .flow-core img{width:74px;height:74px;border-radius:20px;object-fit:cover;box-shadow:0 10px 22px -8px rgba(14,14,16,.5)}
+      .eco-center img{width:94px;height:94px;border-radius:26px;object-fit:cover;box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 34px -6px rgba(140,240,225,.4)}
+      .case-brand img{width:24px;height:24px;border-radius:7px;object-fit:cover;flex:none;box-shadow:0 4px 10px -4px rgba(14,14,16,.5)}
+      .chat-av{overflow:hidden}
+      .chat-av img{width:100%;height:100%;object-fit:cover}
+      .final-logo{
+        width:78px;height:78px;border-radius:22px;margin-bottom:26px;object-fit:cover;
+        box-shadow:0 20px 38px -12px rgba(0,0,0,.6),0 0 40px -6px rgba(140,240,225,.4);
+      }
+      .spin-badge .sb-logo{
+        position:absolute;top:50%;left:50%;width:42px;height:42px;border-radius:12px;object-fit:cover;
+        animation:spinRev 18s linear infinite;
+      }
+      @keyframes spinRev{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+      @media (max-width:680px){
+        .hero-logo{width:80px;height:80px;border-radius:22px}
+        .eco-center img{width:74px;height:74px;border-radius:20px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .hero-logo,.spin-badge .sb-logo{animation:none}
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width:1020px){
+        .value-grid,.testi-grid,.team-grid,.price-grid{grid-template-columns:1fr 1fr}
+        .bento{grid-template-columns:1fr 1fr}
+        .b-tall{grid-row:auto}
+        .duo{grid-template-columns:1fr}
+        .secure-grid{grid-template-columns:repeat(2,1fr)}
+        .case-slide{grid-template-columns:1fr}
+        .case-img{min-height:250px}
+        .case-arrow{display:none}
+      }
+      @media (max-width:680px){
+        .sec{padding:78px 0 16px}
+        .wrap{padding:0 16px}
+        .value-grid,.testi-grid,.team-grid,.price-grid,.bento{grid-template-columns:1fr}
+        .b-span2{grid-column:span 1}
+        .nav-cta span{display:none}
+        .nav-cta{padding:10px 14px}
+        .hero{padding-top:118px}
+        .hero-ctas{margin-top:64px}
+        .demo-card{border-radius:40px;padding:24px 16px 22px}
+        .tl-line{left:24px}
+        .tl-row{grid-template-columns:48px 1fr;row-gap:12px}
+        .tl-node{grid-column:1;grid-row:1}
+        .tl-row .side-l,.tl-row .side-r{grid-column:2}
+        .tl-row .txt-l{text-align:left;padding-right:0}
+        .tl-row .txt-r{padding-left:0}
+        .faq-a p{padding-left:24px}
+        .foot-cols{gap:36px}
+        .eco-center{width:138px;height:138px;font-size:12px}
+        .eco-center svg{width:28px;height:28px}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .marquee,.eco-row,.hero h1,.flow-core::before{animation:none !important}
+        .rv{opacity:1;transform:none;transition:none}
+        .statement .w{opacity:1 !important}
+      }
+    </style>
   </head>
-  <body class="bg-[#050508] text-white selection:bg-white selection:text-black antialiased overflow-x-hidden">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body>
+
+    <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <!-- ======================= NAV ======================= -->
+    <header class="nav" id="topnav">
+      <a class="nav-logo" href="#top" aria-label="NEXA home">
+        <img src="assets/logo-mark.webp" alt="" width="52" height="52" />
+      </a>
+      <nav class="nav-bar" aria-label="Main">
+        <button class="nav-menu-btn" id="menuBtn" aria-expanded="false" aria-haspopup="true">
+          <span class="bars"><i></i><i></i></span> Menu
+        </button>
+        <a class="nav-cta" href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Download NEXA</span>
+        </a>
+      </nav>
+      <div class="nav-panel" id="navPanel">
+        <a href="#who">Who We Are <span>001</span></a>
+        <a href="#value">Why NEXA <span>002</span></a>
+        <a href="#capabilities">Capabilities <span>003</span></a>
+        <a href="#process">How NIA Works <span>004</span></a>
+        <a href="#stories">In Action <span>005</span></a>
+        <a href="#ecosystem">Ecosystem <span>006</span></a>
+        <a href="#pricing">Pricing <span>008</span></a>
+        <a href="#team">Team <span>009</span></a>
+        <a href="#faq">FAQs <span>010</span></a>
+      </div>
+    </header>
+
+    <!-- ======================= HERO ======================= -->
+    <section class="hero" id="top">
+      <div class="hero-3d" id="hero3d" aria-hidden="true">
+        <img src="assets/hero-blob.jpg" alt="" id="heroFallback" />
+      </div>
+      <div class="hero-inner">
+        <img class="hero-logo" src="assets/logo.webp" alt="NEXA logo — a glowing geometric owl" width="96" height="96" />
+        <span class="hero-badge"><span class="spark">✦</span> NIA — NEXA INTELLIGENT ASSISTANCE</span>
+        <h1>Student Life,<br />Intelligently Automated</h1>
+        <p class="hero-sub">NEXA brings your timetable, attendance, deadlines and money into one calm platform — powered by NIA, the intelligence layer built for campus life.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-dark" href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">Download NEXA <span class="arr">→</span></a>
+          <a class="btn btn-light" href="#team">
+            <span class="avatars">
+              <span class="av" style="background:linear-gradient(140deg,#8e6fd8,#5a3fa8)">KS</span>
+              <span class="av" style="background:linear-gradient(140deg,#4a90c2,#2b5f8a)">KU</span>
+              <span class="av" style="background:linear-gradient(140deg,#3fae8a,#22705a)">HV</span>
+            </span>
+            By Team Glitchers
+          </a>
+        </div>
+        <p class="hero-meta">Release <b>v1.2.0</b> · Android 9.0+ · <b>Free</b> for students · Zero ad tech</p>
+      </div>
+    </section>
+
+    <!-- ======================= LOGO MARQUEE ======================= -->
+    <div class="logo-strip" aria-label="Platforms NEXA connects with">
+      <div class="marquee" id="logoMarquee">
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 8l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Gmail</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Google Calendar</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 5-9 5-9-5 9-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" stroke="currentColor" stroke-width="2"/></svg>Google Classroom</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Google Drive</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18M3.5 9h17M3.5 15h17" stroke="currentColor" stroke-width="1.6"/></svg>ERP Portal</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 10-16.6 4.6L3 21l4.5-1.3A9 9 0 0021 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>UPI Payments</div>
+        <div class="logo-item"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5.5" rx="8" ry="3" stroke="currentColor" stroke-width="2"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12" stroke="currentColor" stroke-width="2"/></svg>On-Device SQLite</div>
+      </div>
+    </div>
+
+    <!-- ======================= 001 WHO WE ARE ======================= -->
+    <section class="sec" id="who">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">001</span><span class="dot"></span> Who We Are</span>
+      </div>
+      <p class="statement" id="statement">We built NEXA so students stop juggling screenshots, group chats and buried circulars — one intelligent platform that turns academic noise into clear, calm action.</p>
+
+      <div class="demo-zone">
+        <div class="demo-marquee" aria-hidden="true">
+          <div class="marquee">
+            <span>92% <b>NOISE REMOVED</b> ✦ 75% <b>RULE TRACKED</b> ✦ 14 <b>PILLARS</b> ✦ 11 <b>ABILITIES</b> ✦ </span>
+            <span>92% <b>NOISE REMOVED</b> ✦ 75% <b>RULE TRACKED</b> ✦ 14 <b>PILLARS</b> ✦ 11 <b>ABILITIES</b> ✦ </span>
+          </div>
+        </div>
+        <div class="demo-card" id="demoCard">
+          <div class="phone phone-lg">
+            <span class="demo-badge" aria-hidden="true">Real App Demo</span>
+            <div class="phone-scr phone-scr-video">
+              <video class="demo-video" id="demoVideo" src="assets/demo-video.mp4" poster="assets/demo-poster.jpg" preload="none" playsinline aria-label="NEXA app demo video — a full walkthrough of the app, from sign-in to the home dashboard"></video>
+            </div>
+          </div>
+          <button class="play-btn" id="playBtn" aria-label="Play the NEXA demo video">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#0e0e10"/></svg>
+          </button>
+          <p class="demo-caption" id="demoCaption">Tap play — the real NEXA app demo · 8 min walkthrough</p>
+          <div class="demo-chapters" role="group" aria-label="Demo chapters — tap one to jump the video to that part">
+            <button type="button" class="chapter" data-seek="6"><span class="ch-time">0:06</span>Welcome</button>
+            <button type="button" class="chapter" data-seek="93"><span class="ch-time">1:33</span>Onboarding</button>
+            <button type="button" class="chapter" data-seek="184"><span class="ch-time">3:04</span>Home Dashboard</button>
+            <button type="button" class="chapter" data-seek="302"><span class="ch-time">5:02</span>Timetable</button>
+            <button type="button" class="chapter" data-seek="342"><span class="ch-time">5:42</span>Tasks</button>
+            <button type="button" class="chapter" data-seek="367"><span class="ch-time">6:07</span>Finance</button>
+            <button type="button" class="chapter" data-seek="388"><span class="ch-time">6:28</span>Bill Scan</button>
+            <button type="button" class="chapter" data-seek="448"><span class="ch-time">7:28</span>NIA Chat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 002 VALUE ======================= -->
+    <section class="sec" id="value">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">002</span><span class="dot"></span> Value</span>
+        <h2>Why Choose NEXA?</h2>
+        <p>NEXA is not another notes app. It is a student operating system — one platform, one intelligence, zero administrative friction.</p>
+      </div>
+      <div class="wrap">
+        <div class="value-grid">
+          <article class="value-card rv" data-tilt>
+            <div class="value-visual">
+              <div class="orb"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="#fff"/><path d="M18.6 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="#fff" opacity=".85"/></svg></div>
+            </div>
+            <div class="value-num">01</div>
+            <h3>Built Only for Students</h3>
+            <p>Every screen is designed around lectures, labs, attendance rules and hostel life — not retrofitted from a corporate tool.</p>
+          </article>
+          <article class="value-card rv rv-d1" data-tilt>
+            <div class="value-visual">
+              <div class="orb"><svg viewBox="0 0 24 24" fill="none"><path d="M12.8 3.5c.6 2.3-.4 4.8-2.3 6.5L6 14.5 4.8 9.9c-.3-1.1.1-2 .9-2.5 2-1.3 4.6-3 7.1-3.9z" fill="#fff"/><path d="M11.2 20.5c-2.3-.6-4.8.4-6.5 2.3L.2 18.3" stroke="#fff" stroke-width="0" fill="none"/><path d="M13.5 10.5l7-7c.4 3-.5 6.5-2.4 8.9-1.2 1.5-3 2.4-4.9 2.6l-2.1-2.1c.2-1 .9-1.9 2.4-2.4z" fill="#fff" opacity=".92"/><circle cx="15.8" cy="8.2" r="1.6" fill="#3a3a3e"/></svg></div>
+            </div>
+            <div class="value-num">02</div>
+            <h3>Two Ways to Think</h3>
+            <p>Cloud reasoning when you are online, a full on-device engine when you are not. Your timetable never depends on campus Wi-Fi.</p>
+          </article>
+          <article class="value-card rv rv-d2" data-tilt>
+            <div class="value-visual">
+              <div class="orb"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="12.5" y="10" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/><rect x="4" y="2.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/><path d="M16.2 2.5v7.5M12.5 6.2h7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="value-num">03</div>
+            <h3>Privacy by Design</h3>
+            <p>Zero ad tech, zero third-party telemetry, student data isolation. NEXA works for students — never on their data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 003 CAPABILITIES ======================= -->
+    <section class="sec" id="capabilities">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">003</span><span class="dot"></span> Capabilities</span>
+        <h2>What NIA Can Do</h2>
+        <p>NIA operates across 11 cognitive abilities — turning raw university signals into immediate, structured student actions.</p>
+      </div>
+      <div class="wrap">
+        <div class="bento">
+          <article class="b-card b-span2 b-tall rv">
+            <h3>Understands &amp; Acts. <span>NIA reads your syllabus, notices and schedule — then does the organising for you.</span></h3>
+            <ul class="b-checks">
+              <li>Semantic intent decoding</li>
+              <li>Real-time timetable integration</li>
+              <li>Verified, queued actions</li>
+            </ul>
+            <div class="flow" aria-hidden="true">
+              <div class="flow-core"><img src="assets/logo-mark.webp" alt="" /></div>
+              <svg class="flow-lines" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v14M150 14H40v30M150 14v30M150 14h110v30" stroke="#c9c9cd" stroke-width="2" fill="none"/></svg>
+              <div class="flow-nodes">
+                <div class="flow-node"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5.5" rx="7" ry="2.8" stroke="#fff" stroke-width="1.8"/><path d="M5 5.5V12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V5.5M5 12v6.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V12" stroke="#fff" stroke-width="1.8"/></svg></div>
+                <div class="flow-node"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.6" stroke="#fff" stroke-width="1.8"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <div class="flow-node"><svg viewBox="0 0 24 24" fill="none"><path d="M13 3L5 13.5h5.5L10 21l8-10.5h-5.5L13 3z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              </div>
+              <div class="flow-nodes" style="margin-top:10px">
+                <div class="flow-node light"><svg viewBox="0 0 24 24" fill="none"><path d="M20 5L5 12.5l6 2L13.5 21 20 5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="flow-node light"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="flow-node light"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="b-card b-span2 rv rv-d1">
+            <h3>Ask NIA Anything. <span>Direct answers grounded in your real schedule, ledger and inbox.</span></h3>
+            <div class="chat">
+              <div class="chat-row me">
+                <div class="bubble me">Do I have any pending dues with Arjun?</div>
+                <div class="chat-av" style="background:linear-gradient(140deg,#8e6fd8,#5a3fa8)">YOU</div>
+              </div>
+              <div class="chat-row">
+                <div class="chat-av"><img src="assets/logo-mark.webp" alt="" /></div>
+                <div class="bubble bot">Yes — you owe Arjun ₹200 from Friday's group canteen bill. One tap settles it via UPI.<span class="lat">LEDGER · VERIFIED IN 9MS</span></div>
+              </div>
+              <div class="chat-row me">
+                <div class="bubble me">Can I bunk tomorrow's first lecture?</div>
+                <div class="chat-av" style="background:linear-gradient(140deg,#8e6fd8,#5a3fa8)">YOU</div>
+              </div>
+              <div class="chat-row">
+                <div class="chat-av"><img src="assets/logo-mark.webp" alt="" /></div>
+                <div class="bubble bot">Safe. OS attendance stays at 90.4% — still well above the 75% rule.<span class="lat">ON-DEVICE · 6MS</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="b-card rv">
+            <h3>Notice Distiller. <span>A 400-word circular becomes three clear actions.</span></h3>
+            <div class="distill">
+              <p class="from">“All students are hereby informed that the examination fee submission portal for the forthcoming mid-semester examinations shall remain open until…”</p>
+              <ul class="to">
+                <li>Portal closes Friday, 5:00 PM</li>
+                <li>₹500 late fee after that</li>
+                <li>Submission link pinned for you</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="b-card rv rv-d1">
+            <h3>Attendance Intelligence. <span>Live percentages with safe-bunk maths under the 75% rule.</span></h3>
+            <div class="chart-box">
+              <span class="chart-tag">OS Attendance&nbsp; <b>92.3%</b></span>
+              <svg viewBox="0 0 300 120" style="width:100%;margin-top:10px" aria-hidden="true">
+                <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17171a" stop-opacity=".85"/><stop offset="1" stop-color="#17171a" stop-opacity=".05"/></linearGradient></defs>
+                <path d="M0 96 L30 88 L60 92 L90 74 L120 80 L150 58 L180 64 L210 40 L240 46 L270 24 L300 30 L300 120 L0 120 Z" fill="url(#ag)"/>
+                <path d="M0 96 L30 88 L60 92 L90 74 L120 80 L150 58 L180 64 L210 40 L240 46 L270 24 L300 30" fill="none" stroke="#17171a" stroke-width="2.4"/>
+                <line x1="0" y1="86" x2="300" y2="86" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 5"/>
+                <circle cx="270" cy="24" r="4.5" fill="#17171a"/>
+                <text x="6" y="80" font-size="9.5" fill="#9a6a12" font-family="JetBrains Mono">75% RULE</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="b-card b-span2 rv">
+            <h3>Everything Connected. <span>An email about a lab kit becomes a task, an expense and a reminder — automatically.</span></h3>
+            <div class="orbit-box" aria-hidden="true">
+              <div class="ring" style="width:250px;height:96px"></div>
+              <div class="ring" style="width:170px;height:66px"></div>
+              <div class="orbit-ic" style="left:6%;top:16%"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M3 8l9 6 9-6" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <div class="orbit-ic" style="right:8%;top:6%"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18M3.5 9h17M3.5 15h17" stroke="#fff" stroke-width="1.4"/></svg></div>
+              <div class="orbit-ic" style="right:20%;bottom:2%"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="#fff"/></svg></div>
+              <div class="orbit-glow"></div>
+            </div>
+          </article>
+        </div>
+
+        <ul class="ability-strip rv" aria-label="NIA's 11 abilities — press one to preview it on the phone">
+          <li><button type="button" class="ability-btn on" data-ability="0" aria-pressed="true">Understand</button></li>
+          <li><button type="button" class="ability-btn" data-ability="1" aria-pressed="false">Analyze</button></li>
+          <li><button type="button" class="ability-btn" data-ability="2" aria-pressed="false">Summarize</button></li>
+          <li><button type="button" class="ability-btn" data-ability="3" aria-pressed="false">Connect</button></li>
+          <li><button type="button" class="ability-btn" data-ability="4" aria-pressed="false">Search</button></li>
+          <li><button type="button" class="ability-btn" data-ability="5" aria-pressed="false">Recommend</button></li>
+          <li><button type="button" class="ability-btn" data-ability="6" aria-pressed="false">Remind</button></li>
+          <li><button type="button" class="ability-btn" data-ability="7" aria-pressed="false">Answer</button></li>
+          <li><button type="button" class="ability-btn" data-ability="8" aria-pressed="false">Organize</button></li>
+          <li><button type="button" class="ability-btn" data-ability="9" aria-pressed="false">Assist</button></li>
+          <li><button type="button" class="ability-btn" data-ability="10" aria-pressed="false">Take Action</button></li>
+        </ul>
+
+        <div class="ability-preview rv" id="abilityPreview">
+          <div class="phone ability-phone" role="img" aria-label="Phone showing a live preview of the selected NIA ability inside the NEXA app">
+            <div class="phone-scr">
+              <div class="phone-top">
+                <div>
+                  <div class="hi" id="abilityPhoneTitle">NIA · Understand</div>
+                  <div class="sub">Ability preview</div>
+                </div>
+                <div class="gem"><img src="assets/logo-mark.webp" alt="" /></div>
+              </div>
+              <div class="ability-scr" id="abilityScr"></div>
+              <div class="phone-nav" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="ability-detail" aria-live="polite">
+            <span class="ability-num" id="abilityNum">ABILITY 01 / 11</span>
+            <h3 id="abilityTitle">Understand</h3>
+            <p id="abilityDesc"></p>
+            <div class="ability-chips" id="abilityChips"></div>
+            <p class="ability-hint">Press any ability above — the phone shows what NIA does with it, the way it looks inside the app.</p>
+          </div>
+        </div>
+
+        <div class="duo">
+          <article class="cta-card rv">
+            <div class="cta-orb"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v11H9l-4 4V4z" stroke="#0e0e10" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12h4.5" stroke="#0e0e10" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+            <h3>Not sure where to start?</h3>
+            <p>Download NEXA and ask NIA your first question — a deadline, a bunk, a bill split. It answers from your own student context.</p>
+            <a class="btn btn-dark" href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">Get NEXA Free <span class="arr">→</span></a>
+          </article>
+          <article class="secure-card rv rv-d1">
+            <h3>Your Data. Protected. <span>Always.</span></h3>
+            <div class="secure-grid">
+              <div class="secure-tile">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="10" width="6" height="5" rx="1.4" fill="#fff"/><path d="M10.5 10V8.8a1.5 1.5 0 013 0V10" stroke="#fff" stroke-width="1.6"/></svg></div>
+                <p>On-Device Core Tasks</p>
+              </div>
+              <div class="secure-tile">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.4" fill="#fff"/><circle cx="18" cy="6" r="2.4" fill="#fff"/><circle cx="6" cy="18" r="2.4" fill="#fff"/><circle cx="18" cy="18" r="2.4" fill="#fff"/><path d="M8.4 6h7.2M6 8.4v7.2M18 8.4v7.2M8.4 18h7.2" stroke="#fff" stroke-width="1.7"/></svg></div>
+                <p>Student Data Isolation</p>
+              </div>
+              <div class="secure-tile">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="#fff"/><path d="M12 12.2V16" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+                <p>Zero Ad Technology</p>
+              </div>
+              <div class="secure-tile">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V10M9.5 19V5M15 19v-8M20 19V7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+                <p>No Third-Party Telemetry</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 004 PROCESS ======================= -->
+    <section class="sec" id="process">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">004</span><span class="dot"></span> Process</span>
+        <h2>How NIA Works</h2>
+        <p>A proven flow that turns scattered campus signals into calm, verified action — in seconds, not hours of searching.</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-line"><div class="tl-fill" id="tlFill"></div></div>
+
+        <div class="tl-row">
+          <div class="tl-card side-l">
+            <div class="tl-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#fff" stroke-width="1.8"/><path d="M3 8l9 6 9-6" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+            <div><span class="tl-num">01</span></div>
+          </div>
+          <div class="tl-node"><i></i></div>
+          <div class="tl-txt txt-r">
+            <h3>A Signal Arrives</h3>
+            <p>A registrar circular lands in your inbox, a timetable PDF is shared, a friend splits a bill in the group chat.</p>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-txt txt-l">
+            <h3>NIA Distills It</h3>
+            <p>Long, dense notices are compressed by up to 92% into the only lines that matter — dates, fees and actions.</p>
+          </div>
+          <div class="tl-node"><i></i></div>
+          <div class="tl-card side-r">
+            <div class="tl-ic light"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="currentColor"/><circle cx="18.6" cy="16.4" r="2.2" fill="currentColor" opacity=".6"/></svg></div>
+            <div><span class="tl-num">02</span></div>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-card side-l">
+            <div class="tl-ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2.4" fill="#fff"/><circle cx="18" cy="6" r="2.4" fill="#fff"/><circle cx="6" cy="18" r="2.4" fill="#fff"/><circle cx="18" cy="18" r="2.4" fill="#fff"/><path d="M8.4 6h7.2M6 8.4v7.2M18 8.4v7.2M8.4 18h7.2" stroke="#fff" stroke-width="1.7"/></svg></div>
+            <div><span class="tl-num">03</span></div>
+          </div>
+          <div class="tl-node"><i></i></div>
+          <div class="tl-txt txt-r">
+            <h3>Context Connects</h3>
+            <p>The signal is linked across your world — that lab-kit expense joins Friday's lab task and your monthly ledger.</p>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-txt txt-l">
+            <h3>Action Is Queued</h3>
+            <p>Deadlines become priority tasks, free periods become study blocks, splits become ledger entries — verified before anything changes.</p>
+          </div>
+          <div class="tl-node"><i></i></div>
+          <div class="tl-card side-r">
+            <div class="tl-ic light"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 12.5l2.4 2.4L15.5 9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><span class="tl-num">04</span></div>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-card side-l">
+            <div class="tl-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12.8 3.5c.6 2.3-.4 4.8-2.3 6.5L6 14.5 4.8 9.9c-.3-1.1.1-2 .9-2.5 2-1.3 4.6-3 7.1-3.9z" fill="#fff"/><path d="M13.5 10.5l7-7c.4 3-.5 6.5-2.4 8.9-1.2 1.5-3 2.4-4.9 2.6l-2.1-2.1c.2-1 .9-1.9 2.4-2.4z" fill="#fff" opacity=".92"/><circle cx="15.8" cy="8.2" r="1.6" fill="#3a3a3e"/></svg></div>
+            <div><span class="tl-num">05</span></div>
+          </div>
+          <div class="tl-node"><i></i></div>
+          <div class="tl-txt txt-r">
+            <h3>A Gentle Nudge, On Time</h3>
+            <p>“DBMS Lab in 10 minutes — Block B, Room 302. Don't forget your printout.” Timely, specific, never spammy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 005 CASE STUDIES ======================= -->
+    <section class="sec" id="stories">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">005</span><span class="dot"></span> In Action</span>
+        <h2>What NEXA Handles</h2>
+        <p>Real scenarios from everyday campus life — the moments NIA was built for.</p>
+      </div>
+      <div class="case-zone">
+        <button class="case-arrow prev" id="casePrev" aria-label="Previous story">‹</button>
+        <div class="case-view">
+          <div class="case-track" id="caseTrack">
+            <article class="case-slide">
+              <div class="case-img"><img src="assets/case-attendance.webp" alt="Illustration of an attendance progress ring beside a calendar grid of green checkmarks with one warning day and a safety shield" /></div>
+              <div class="case-body">
+                <div class="case-brand"><img src="assets/logo-mark.webp" alt="" /> NEXA · Academic Rules Engine</div>
+                <h3>Attendance Margin, Checked in Seconds</h3>
+                <p>“Check attendance risk in Operating Systems.” NIA reads 24 of 26 lectures attended, applies the 75% university rule and answers with a clear safe buffer — computed fully on-device.</p>
+                <a class="case-more" href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">Read More <span class="cm-arr">→</span></a>
+                <div class="case-stats">
+                  <div class="st"><b>92.3%</b><span>OS attendance</span></div>
+                  <div class="st"><b>4</b><span>Safe bunks left</span></div>
+                  <div class="st"><b>6ms</b><span>Offline answer</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="case-slide">
+              <div class="case-img"><img src="assets/case-circular.webp" alt="Illustration of a long document scroll passing through a funnel and emerging as three short checklist cards" /></div>
+              <div class="case-body">
+                <div class="case-brand"><img src="assets/logo-mark.webp" alt="" /> NEXA · Autonomous Distillation</div>
+                <h3>A 400-Word Circular, Distilled to 3 Actions</h3>
+                <p>Registrar Circular #492 on mid-sem exam fees becomes: portal closes Oct 15 at 5 PM, ₹500 late fee after, submission link pinned. No ERP queue, no missed fine print.</p>
+                <a class="case-more" href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">Read More <span class="cm-arr">→</span></a>
+                <div class="case-stats">
+                  <div class="st"><b>92%</b><span>Noise removed</span></div>
+                  <div class="st"><b>3</b><span>Clear actions</span></div>
+                  <div class="st"><b>0</b><span>Portal queue</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="case-slide">
+              <div class="case-img"><img src="assets/case-dinner-split.webp" alt="Illustration of a dinner table for four with the shared bill split into four equal parts, coins and a phone showing payment done" /></div>
+              <div class="case-body">
+                <div class="case-brand"><img src="assets/logo-mark.webp" alt="" /> NEXA · Social Credit Ledger</div>
+                <h3>Hostel Dinner, Split Without the Awkwardness</h3>
+                <p>“Split ₹1,200 dinner between me, Rahul, Kabir and Priya.” The ledger records who owes what and generates 1-tap UPI settle links — friendships stay about food, not finances.</p>
+                <a class="case-more" href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">Read More <span class="cm-arr">→</span></a>
+                <div class="case-stats">
+                  <div class="st"><b>₹300</b><span>Per person</span></div>
+                  <div class="st"><b>1-tap</b><span>UPI settlement</span></div>
+                  <div class="st"><b>9ms</b><span>Ledger update</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="case-slide">
+              <div class="case-img"><img src="assets/case-study-window.webp" alt="Illustration of a day timetable with one free time block glowing, a magnifier, a clock and an open study book" /></div>
+              <div class="case-body">
+                <div class="case-brand"><img src="assets/logo-mark.webp" alt="" /> NEXA · Schedule Balancing</div>
+                <h3>A 90-Minute Study Window, Found Instantly</h3>
+                <p>“Find 90 minutes for DSA lab prep before 6 PM.” NIA scans the day's calendar graph and reserves 2:15–3:45 PM — between DBMS Lab in Block B and the Math lecture in LH-3.</p>
+                <a class="case-more" href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">Read More <span class="cm-arr">→</span></a>
+                <div class="case-stats">
+                  <div class="st"><b>90 min</b><span>Focus block</span></div>
+                  <div class="st"><b>2:15 PM</b><span>Optimal start</span></div>
+                  <div class="st"><b>0</b><span>Clashes</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <button class="case-arrow next" id="caseNext" aria-label="Next story">›</button>
+        <div class="case-dots" id="caseDots" role="tablist" aria-label="Choose story"></div>
+        <div class="case-cta">
+          <a class="btn btn-dark" href="#capabilities">Explore All Capabilities <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 006 INTEGRATIONS ======================= -->
+    <section class="sec" id="ecosystem">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">006</span><span class="dot"></span> Integrations</span>
+        <h2>The Connected Campus</h2>
+      </div>
+      <div class="eco" id="ecoBox">
+        <div class="eco-row" data-eco></div>
+        <div class="eco-row r2" data-eco></div>
+        <div class="eco-row r3" data-eco></div>
+        <a class="eco-center" href="#top" aria-label="Back to top — powered by NIA">
+          <img src="assets/logo-mark.webp" alt="" />
+          Powered by NIA
+        </a>
+      </div>
+      <p class="eco-cap rv">NEXA's architecture connects your email, timetable, documents and money into one secure system that grows with your semester.</p>
+    </section>
+
+    <!-- ======================= 007 TESTIMONIALS ======================= -->
+    <section class="sec" id="voices">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">007</span><span class="dot"></span> Testimonial</span>
+        <h2>What Students Say</h2>
+      </div>
+      <div class="wrap">
+        <div class="testi-grid">
+          <article class="testi rv">
+            <div class="stars" aria-label="5 star rating">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg>
+            </div>
+            <blockquote>“I stopped screenshotting my timetable. NEXA just tells me where to be, and my attendance buffer is always one glance away.”</blockquote>
+            <div class="testi-who">
+              <span class="av" style="background:linear-gradient(140deg,#8e6fd8,#5a3fa8)">E</span>
+              <div><b>Eishaan</b><span>2nd Year · B.Tech CSE</span></div>
+            </div>
+          </article>
+          <article class="testi rv rv-d1">
+            <div class="stars" aria-label="5 star rating">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg>
+            </div>
+            <blockquote>“Hostel bill splits used to mean ten awkward messages. Now it's one line to NIA and a UPI link. Ledger sorted, friendship sorted.”</blockquote>
+            <div class="testi-who">
+              <span class="av" style="background:linear-gradient(140deg,#4a90c2,#2b5f8a)">R</span>
+              <div><b>Rahul</b><span>2nd Year · BCB</span></div>
+            </div>
+          </article>
+          <article class="testi rv rv-d2">
+            <div class="stars" aria-label="5 star rating">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7L12 3z" fill="#0e0e10"/></svg>
+            </div>
+            <blockquote>“A 400-word circular becomes three lines I actually read. I haven't missed a fee deadline since I installed NEXA.”</blockquote>
+            <div class="testi-who">
+              <span class="av" style="background:linear-gradient(140deg,#3fae8a,#22705a)">O</span>
+              <div><b>Omkar</b><span>2nd Year · B.Tech CSE</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 008 PRICING ======================= -->
+    <section class="sec" id="pricing">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">008</span><span class="dot"></span> Pricing</span>
+        <h2>Free for Every Student</h2>
+        <p>NEXA was built by students, for students. No ads, no paywall on your own data, no premium tier for basic sanity.</p>
+      </div>
+      <div class="wrap">
+        <div class="price-toggle rv" role="group" aria-label="Billing period">
+          <div class="tg">
+            <button type="button" class="on" id="tgMonthly">Monthly</button>
+            <button type="button" id="tgAnnually">Annually</button>
+          </div>
+        </div>
+        <div class="price-grid">
+          <article class="price-card rv">
+            <span class="price-tag">Student · On-Device</span>
+            <div class="price-amt">₹0<small data-m=" / forever" data-y=" / forever · every year"> / forever</small></div>
+            <p class="price-desc">The complete NEXA cockpit with NIA's on-device engine. Works without internet.</p>
+            <ul class="price-list">
+              <li>All 14 pillars of student life</li>
+              <li>Timetable, attendance &amp; safe-bunk maths</li>
+              <li>Tasks, deadlines &amp; exam countdowns</li>
+              <li>Bill splitting &amp; borrow-lend ledger</li>
+              <li>Offline action queue</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">Download Free</a>
+          </article>
+          <article class="price-card featured rv rv-d1">
+            <span class="price-tag">Student + NIA Cloud</span><span class="pop-badge">Most Popular</span>
+            <div class="price-amt">₹0<small data-m=" / student pilot" data-y=" / student pilot · annual"> / student pilot</small></div>
+            <p class="price-desc">Everything on-device, plus cloud reasoning when you are connected.</p>
+            <ul class="price-list">
+              <li>Everything in On-Device</li>
+              <li>Notice &amp; circular distillation</li>
+              <li>Timetable &amp; syllabus OCR</li>
+              <li>Multimodal reasoning by NIA</li>
+              <li>Cross-device semester sync</li>
+            </ul>
+            <a class="btn btn-white" href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">Get NEXA + Cloud <span class="arr" style="background:rgba(14,14,16,.08)">→</span></a>
+          </article>
+        </div>
+        <div class="price-banner rv">
+          <div class="pb-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h14v11H9l-4 4V4z" stroke="#0e0e10" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 9h7M8.5 12h4.5" stroke="#0e0e10" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div>
+            <h3>Not sure which plan is right for you?</h3>
+            <p>Running a club, society or a whole campus? Team Glitchers will set up a pilot — shared ledgers, event broadcasts and onboarding included.</p>
+          </div>
+          <a class="btn btn-dark" href="https://github.com/kunal4060/GLITCHERS" target="_blank" rel="noopener">Talk to the Team <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 009 TEAM ======================= -->
+    <section class="sec" id="team">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">009</span><span class="dot"></span> Team</span>
+        <h2>Meet the Glitchers</h2>
+        <p>Team Glitchers — a collective of student engineers and designers building the operating system for academic life.</p>
+      </div>
+      <div class="team-nav">
+        <button type="button" id="teamPrev" aria-label="Scroll team left">‹</button>
+        <button type="button" id="teamNext" aria-label="Scroll team right">›</button>
+      </div>
+      <div class="wrap">
+        <div class="team-grid" id="teamGrid">
+          <article class="team-card rv">
+            <div class="team-av" style="background:linear-gradient(150deg,#4c4c55,#17171a)">KS</div>
+            <h3>Kumar Shaurya</h3>
+            <p class="team-role">Co-Founder &amp; UI/UX Designer · Webpage Designer · Team Glitchers</p>
+            <p class="team-focus">Shaurya shapes how NEXA looks and feels. As the team's UI/UX designer, he designed the app's interface, its screens and flows, and crafted this very webpage — turning NEXA's powerful features into a calm, beautiful experience students actually enjoy using every day.</p>
+            <a class="team-link" href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">GitHub · NEXA Repo ↗</a>
+          </article>
+          <article class="team-card featured rv rv-d1">
+            <span class="team-badge">★ The Mind Behind NEXA</span>
+            <div class="team-av" style="background:linear-gradient(150deg,#55555f,#101012)">KU</div>
+            <h3>Kunal Ugale</h3>
+            <p class="team-role">Founder &amp; Lead Creator · Team Glitchers</p>
+            <p class="team-focus">The driving force behind NEXA. Kunal imagined the platform first — one calm home for everything a student juggles — and leads its creation end to end: the core idea, the product direction and the build itself, from the spatial glass-depth interface to the one-thumb workflows students rely on every day.</p>
+            <a class="team-link" href="https://github.com/kunal4060/GLITCHERS" target="_blank" rel="noopener">GitHub · Team Glitchers ↗</a>
+          </article>
+          <article class="team-card rv rv-d2">
+            <div class="team-av" style="background:linear-gradient(150deg,#4c4c55,#17171a)">HV</div>
+            <h3>Harsh Vardhan</h3>
+            <p class="team-role">Co-Founder &amp; Co-Creator · Team Glitchers</p>
+            <p class="team-focus">As co-creator, Harsh builds the engine room of NEXA — the on-device runtime with embedded SQLite caching, background action queues and high-efficiency local solvers that keep the app fast, reliable and working even offline.</p>
+            <a class="team-link" href="https://github.com/kunal4060/GLITCHERS" target="_blank" rel="noopener">GitHub · Team Glitchers ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 010 FAQ ======================= -->
+    <section class="sec" id="faq">
+      <div class="sec-head rv">
+        <span class="sec-label"><span class="num">010</span><span class="dot"></span> FAQs</span>
+        <h2>Common Questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq rv">
+          <button class="faq-q" aria-expanded="false"><span class="n">1</span> What is NEXA — and who is NIA?<span class="x">+</span></button>
+          <div class="faq-a"><p>NEXA is the platform: a mobile-first student cockpit with your timetable, attendance, tasks, documents and money in one place. NIA (Nexa Intelligent Assistance) is the intelligence layer inside it — the part that reads circulars, tracks your 75% attendance margin, splits bills and quietly keeps your semester organised.</p></div>
+        </div>
+        <div class="faq rv">
+          <button class="faq-q" aria-expanded="false"><span class="n">2</span> Does NEXA work without internet?<span class="x">+</span></button>
+          <div class="faq-a"><p>Yes. NIA runs in two modes: connected mode uses cloud reasoning and document extraction when a network is available, while on-device mode handles timetable lookups, attendance maths, schedule queries and an offline action queue — so your core academic information is available even when campus Wi-Fi is not.</p></div>
+        </div>
+        <div class="faq rv">
+          <button class="faq-q" aria-expanded="false"><span class="n">3</span> Is NEXA really free?<span class="x">+</span></button>
+          <div class="faq-a"><p>Yes — NEXA is free for students, with no ads and no paywall on your own data. It is an open student project by Team Glitchers, released under the MIT license, built to remove administrative friction rather than monetise attention.</p></div>
+        </div>
+        <div class="faq rv">
+          <button class="faq-q" aria-expanded="false"><span class="n">4</span> How does NEXA handle my data?<span class="x">+</span></button>
+          <div class="faq-a"><p>Privacy is a foundation, not a feature: student data isolation, on-device processing for core tasks, zero third-party telemetry and zero ad technology. Your circulars, ledger and timetable exist to serve you — they are never the product.</p></div>
+        </div>
+        <div class="faq rv">
+          <button class="faq-q" aria-expanded="false"><span class="n">5</span> Which phones can run NEXA?<span class="x">+</span></button>
+          <div class="faq-a"><p>The current release (build v1.2.0, 2026.10) runs on Android 9.0 and above as a standalone APK — no special permissions or root required. Download it from the official Drive folder linked across this page.</p></div>
+        </div>
+      </div>
+      <p class="faq-more">Have any other questions? <a href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">Ask on the NEXA GitHub repo</a></p>
+    </section>
+
+    <!-- ======================= FINAL CTA ======================= -->
+    <section class="final">
+      <div class="wrap">
+        <div class="final-card rv">
+          <img class="bg" src="assets/hero-blob.jpg" alt="" aria-hidden="true" />
+          <div class="spin-badge" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><defs><path id="circPath" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" /></defs><text><textPath href="#circPath">NEXA • NIA • TEAM GLITCHERS • </textPath></text></svg>
+            <img class="sb-logo" src="assets/logo-mark.webp" alt="" />
+          </div>
+          <div class="final-in">
+            <img class="final-logo" src="assets/logo.webp" alt="" width="78" height="78" />
+            <h2>Less remembering. More doing.</h2>
+            <p>Join the students who let NIA carry the administrative weight of campus life.</p>
+            <a class="btn btn-dark" href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">Download NEXA <span class="arr">→</span></a>
+            <p class="final-meta">Release Build 2026.10 · Android 9.0+ · SHA-256 Verified</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer>
+      <div class="pw-layer" data-pw data-pw-opacity="1" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">
+            <div class="fb-row">
+              <span class="gem" style="width:34px;height:34px;border-radius:11px"><img src="assets/logo-mark.webp" alt="" /></span>
+              NEXA
+            </div>
+            <p>NIA — Nexa Intelligent Assistance. The autonomous intelligence layer and student operating system built by Team Glitchers.</p>
+            <div class="foot-social">
+              <a href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0012 2z"/></svg>GitHub</a>
+              <a href="https://github.com/kunal4060/GLITCHERS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.5a3.2 3.2 0 010 6M17.5 14.7c1.7.6 2.7 1.9 3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Team Glitchers</a>
+              <a href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+            </div>
+          </div>
+          <div class="foot-cols">
+            <div class="foot-col">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="#who">Who We Are</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#process">How NIA Works</a></li>
+                <li><a href="#stories">In Action</a></li>
+              </ul>
+            </div>
+            <div class="foot-col">
+              <h4>Product</h4>
+              <ul>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#faq">FAQs</a></li>
+                <li><a href="https://drive.google.com/drive/folders/1FTWEF3Nv-DdVrEB-r9dI_ydVPCRpv3xD" target="_blank" rel="noopener">Download</a></li>
+              </ul>
+            </div>
+            <div class="foot-col">
+              <h4>Team Glitchers</h4>
+              <ul>
+                <li><a href="https://github.com/Kshaurya-07/NEXA" target="_blank" rel="noopener">NEXA on GitHub</a></li>
+                <li><a href="https://github.com/kunal4060/GLITCHERS" target="_blank" rel="noopener">Team Glitchers</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="foot-word-wrap"><div class="foot-word" id="footWord" aria-hidden="true">NEXA</div><div class="pw-layer foot-word-pw" id="footWordPw" data-pw data-pw-opacity="0.95" aria-hidden="true"></div></div>
+        <div class="foot-base">
+          <span>© 2026 NEXA. Built by Team Glitchers. All rights reserved.</span>
+          <span>Less remembering · Less searching · Less switching · More doing</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- nav menu ---------- */
+        var nav = document.getElementById("topnav");
+        var menuBtn = document.getElementById("menuBtn");
+        var navScrim = document.getElementById("navScrim");
+        function setMenu(open) {
+          nav.classList.toggle("open", open);
+          menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (navScrim) navScrim.classList.toggle("on", open);
+        }
+        menuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setMenu(!nav.classList.contains("open"));
+        });
+        document.addEventListener("click", function (e) {
+          if (!nav.contains(e.target)) setMenu(false);
+        });
+        if (navScrim) navScrim.addEventListener("click", function () { setMenu(false); });
+        document.getElementById("navPanel").addEventListener("click", function () { setMenu(false); });
+
+        /* ---------- marquee duplication (seamless loops) ---------- */
+        var lm = document.getElementById("logoMarquee");
+        lm.innerHTML += lm.innerHTML;
+
+        /* ---------- ecosystem chips ---------- */
+        var ecoNames = [
+          ["Gmail", '<rect x="3" y="5" width="18" height="14" rx="3" stroke="#3c3d42" stroke-width="1.8"/><path d="M3 8l9 6 9-6" stroke="#3c3d42" stroke-width="1.8" stroke-linejoin="round"/>'],
+          ["Google Calendar", '<rect x="3" y="5" width="18" height="16" rx="3" stroke="#3c3d42" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#3c3d42" stroke-width="1.8" stroke-linecap="round"/>'],
+          ["Google Classroom", '<path d="M12 3l9 5-9 5-9-5 9-5z" stroke="#3c3d42" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" stroke="#3c3d42" stroke-width="1.8"/>'],
+          ["Google Drive", '<path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z" stroke="#3c3d42" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="#3c3d42" stroke-width="1.8" stroke-linejoin="round"/>'],
+          ["ERP Portal", '<circle cx="12" cy="12" r="9" stroke="#3c3d42" stroke-width="1.8"/><path d="M12 3a15 15 0 010 18M12 3a15 15 0 000 18M3.5 9h17M3.5 15h17" stroke="#3c3d42" stroke-width="1.3"/>'],
+          ["WhatsApp", '<path d="M21 12a9 9 0 10-16.6 4.6L3 21l4.5-1.3A9 9 0 0021 12z" stroke="#3c3d42" stroke-width="1.8" stroke-linejoin="round"/>'],
+          ["UPI Payments", '<path d="M13 3L4 14h6l-1 7 9-11h-6l1-7z" stroke="#3c3d42" stroke-width="1.8" stroke-linejoin="round"/>'],
+          ["Gemini Cloud", '<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="#3c3d42"/>'],
+          ["On-Device SQLite", '<ellipse cx="12" cy="5.5" rx="8" ry="3" stroke="#3c3d42" stroke-width="1.8"/><path d="M4 5.5V12c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12" stroke="#3c3d42" stroke-width="1.8"/>']
+        ];
+        function chipHTML(pair) {
+          return '<div class="eco-chip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' + pair[1] + "</svg>" + pair[0] + "</div>";
+        }
+        document.querySelectorAll("[data-eco]").forEach(function (row, ri) {
+          var order = ecoNames.slice(ri * 3).concat(ecoNames.slice(0, ri * 3));
+          var html = order.map(chipHTML).join("");
+          row.innerHTML = html + html; /* duplicate for the loop */
+        });
+
+        /* ---------- reveal on scroll ---------- */
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+
+        /* ---------- statement word reveal ---------- */
+        var st = document.getElementById("statement");
+        var words = st.textContent.trim().split(/\s+/);
+        st.innerHTML = words.map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" ");
+        var spans = st.querySelectorAll(".w");
+        function revealWords() {
+          var r = st.getBoundingClientRect();
+          var vh = window.innerHeight;
+          var p = (vh * 0.88 - r.top) / (r.height + vh * 0.25);
+          p = Math.max(0, Math.min(1, p));
+          var lit = Math.round(p * spans.length);
+          spans.forEach(function (s, i) { s.style.opacity = i < lit ? "1" : ""; });
+        }
+
+        /* ---------- timeline progress ---------- */
+        var tl = document.getElementById("timeline");
+        var tlFill = document.getElementById("tlFill");
+        var tlRows = tl.querySelectorAll(".tl-row");
+        function updateTimeline() {
+          var r = tl.getBoundingClientRect();
+          var vh = window.innerHeight;
+          var p = (vh * 0.62 - r.top) / r.height;
+          p = Math.max(0, Math.min(1, p));
+          tlFill.style.height = (p * 100) + "%";
+          tlRows.forEach(function (row, i) {
+            row.classList.toggle("lit", p >= (i + 0.4) / tlRows.length);
+          });
+        }
+
+        /* ---------- 3d scroll depth: sections tilt in perspective as they travel ---------- */
+        var s3dBlocks = document.querySelectorAll("section.sec, section.final, footer");
+        var orbs = document.querySelectorAll(".orb");
+        function updateDepth() {
+          if (reduced) return;
+          var vh = window.innerHeight;
+          s3dBlocks.forEach(function (sec) {
+            var r = sec.getBoundingClientRect();
+            if (r.bottom < -260 || r.top > vh + 260) {
+              if (sec.style.transform) sec.style.transform = "";
+              return;
+            }
+            var off = (r.top + r.height / 2 - vh / 2) / vh;
+            off = Math.max(-1, Math.min(1, off));
+            sec.style.transform = "perspective(1500px) rotateX(" + (-off * 4.2).toFixed(2) + "deg)";
+          });
+          orbs.forEach(function (orb) {
+            var r = orb.getBoundingClientRect();
+            if (r.bottom < -40 || r.top > vh + 40) return;
+            var off = (r.top + r.height / 2 - vh / 2) / vh;
+            orb.style.transform = "translateY(" + (off * -26).toFixed(1) + "px) translateZ(24px)";
+          });
+        }
+
+        var ticking = false;
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function () {
+              revealWords();
+              updateTimeline();
+              updateDepth();
+              ticking = false;
+            });
+          }
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        revealWords();
+        updateTimeline();
+        updateDepth();
+
+        /* ---------- demo video: the real NEXA app walkthrough ---------- */
+        var demoCard = document.getElementById("demoCard");
+        var playBtn = document.getElementById("playBtn");
+        var caption = document.getElementById("demoCaption");
+        var demoVideo = document.getElementById("demoVideo");
+        playBtn.addEventListener("click", function () {
+          demoVideo.play();
+        });
+        demoVideo.addEventListener("play", function () {
+          demoCard.classList.add("playing");
+          demoVideo.controls = true;
+          caption.textContent = "Now playing — the real NEXA app demo";
+        });
+        demoVideo.addEventListener("pause", function () {
+          demoCard.classList.remove("playing");
+          if (!demoVideo.ended) caption.textContent = "Paused — tap play to resume the demo";
+        });
+        demoVideo.addEventListener("ended", function () {
+          demoCard.classList.remove("playing");
+          caption.textContent = "Demo finished — tap play to watch it again";
+        });
+
+        /* ---------- demo chapters: tap a timestamp to seek + play ---------- */
+        var chapterBtns = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+        chapterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var t = parseFloat(btn.getAttribute("data-seek")) || 0;
+            var go = function () {
+              try { demoVideo.currentTime = t; } catch (e) { /* metadata not ready yet */ }
+              demoVideo.play();
+            };
+            if (demoVideo.readyState >= 1) go();
+            else {
+              demoVideo.addEventListener("loadedmetadata", go, { once: true });
+              demoVideo.load();
+            }
+          });
+        });
+        demoVideo.addEventListener("timeupdate", function () {
+          var now = demoVideo.currentTime, active = null;
+          chapterBtns.forEach(function (b) {
+            if ((parseFloat(b.getAttribute("data-seek")) || 0) <= now + 0.01) active = b;
+          });
+          chapterBtns.forEach(function (b) { b.classList.toggle("on", b === active); });
+        });
+
+        /* ---------- ability strip: press a word, preview it on the phone ---------- */
+        var ABILITIES = [
+          {
+            name: "Understand",
+            desc: "NIA reads your syllabus, circulars and timetable the way you would — it grasps what a notice actually means for you, not just what it says.",
+            chips: ["Semantic intent decoding", "Syllabus parsing"],
+            scr: '<div class="scr-card"><div class="k">Syllabus · OS Unit 3</div><div class="v">Intent decoded</div><div class="d">6 topics extracted — paging, scheduling and deadlocks flagged as exam-heavy.</div></div>'
+               + '<div class="scr-card"><div class="k">You Asked</div><div class="d" style="font-size:12.5px;color:#2a2a2e">“What is pending for me this week?”</div><div class="v" style="font-size:13.5px;margin-top:4px">3 deadlines · 1 lab · 1 fee</div></div>'
+          },
+          {
+            name: "Analyze",
+            desc: "Live attendance maths under the 75% rule — NIA tracks every subject's margin and tells you exactly how much room you have.",
+            chips: ["Attendance intelligence", "Safe-bunk maths"],
+            scr: '<div class="scr-card"><div class="k">Operating Systems</div><div class="v">92.3% attendance</div><div class="d">17.3% above the 75% rule — a safe buffer of 4 lectures.</div><div style="margin-top:8px"><span class="pill-tag">SAFE</span></div></div>'
+               + '<div class="scr-card"><div class="k">DBMS Alert</div><div class="d" style="font-size:12.5px;color:#2a2a2e">At 76.2% — attend the next 2 labs to stay comfortable.</div><div style="margin-top:8px"><span class="pill-tag warn">WATCH</span></div></div>'
+          },
+          {
+            name: "Summarize",
+            desc: "A 400-word registrar circular becomes three clear lines — the date, the fee and the one action you actually have to take.",
+            chips: ["Notice distiller", "92% noise removed"],
+            scr: '<div class="scr-card"><div class="k">Circular #492 · Distilled</div><div class="task-row"><span class="tick">✓</span>Portal closes Friday, 5:00 PM</div><div class="task-row"><span class="tick">✓</span>₹500 late fee after that</div><div class="task-row"><span class="tick">✓</span>Submission link pinned for you</div></div>'
+               + '<div class="scr-card"><div class="k">Original</div><div class="d">400 words of registrar prose — compressed to the 3 lines above.</div></div>'
+          },
+          {
+            name: "Connect",
+            desc: "Everything joins up. An email about a lab kit becomes a task, an expense and a reminder — linked automatically, no copy-pasting.",
+            chips: ["Cross-app linking", "Context graph"],
+            scr: '<div class="scr-card"><div class="k">New Email · Lab Kit</div><div class="v">3 things created</div><div class="task-row"><span class="tick">✓</span>Task — buy the OS lab kit</div><div class="task-row"><span class="tick">✓</span>Expense — ₹850 in your ledger</div><div class="task-row"><span class="tick">✓</span>Reminder — Friday lab, Block B</div></div>'
+          },
+          {
+            name: "Search",
+            desc: "Ask for time and NIA searches your whole day — classes, labs and gaps — to find the window that actually fits.",
+            chips: ["Calendar graph search", "Instant answers"],
+            scr: '<div class="scr-card"><div class="k">You Asked</div><div class="d" style="font-size:12.5px;color:#2a2a2e">“Find 90 minutes for DSA lab prep before 6 PM.”</div></div>'
+               + '<div class="scr-card"><div class="k">Window Found</div><div class="v">2:15 – 3:45 PM</div><div class="d">Between DBMS Lab in Block B and the Math lecture in LH-3. Zero clashes.</div><div style="margin-top:8px"><span class="pill-tag">RESERVED</span></div></div>'
+          },
+          {
+            name: "Recommend",
+            desc: "NIA looks at your exams, your weak topics and your free time — then suggests the one thing worth doing next.",
+            chips: ["Study planning", "Weak-topic detection"],
+            scr: '<div class="scr-card"><div class="k">Tonight · Recommended</div><div class="v">Revise OS Unit 3</div><div class="d">CAT-1 in 6 days. Paging is your weakest topic — a 40-minute plan is ready.</div></div>'
+               + '<div class="scr-card"><div class="k">Why This</div><div class="d" style="font-size:12.5px;color:#2a2a2e">Highest exam weight + lowest practice score + a free evening slot.</div></div>'
+          },
+          {
+            name: "Remind",
+            desc: "Timely, specific, never spammy — a nudge that arrives when it can still change what you do, with the room number attached.",
+            chips: ["Smart nudges", "Right on time"],
+            scr: '<div class="scr-card"><div class="k">Reminder · In 10 Minutes</div><div class="v">DBMS Lab — Block B, Room 302</div><div class="d">Do not forget your lab record printout.</div><div style="margin-top:8px"><span class="pill-tag">ON TIME</span></div></div>'
+               + '<div class="scr-card"><div class="k">Also Today</div><div class="task-row"><span class="tick open"></span>Exam fee portal closes<span class="when">5:00 PM</span></div><div class="task-row"><span class="tick open"></span>DSA assignment review<span class="when">EVENING</span></div></div>'
+          },
+          {
+            name: "Answer",
+            desc: "Direct answers grounded in your real schedule, ledger and inbox — computed on-device in milliseconds, no searching through apps.",
+            chips: ["Grounded in your data", "6ms on-device"],
+            scr: '<div class="scr-card"><div class="k">You Asked</div><div class="d" style="font-size:12.5px;color:#2a2a2e">“Can I bunk tomorrow’s first lecture?”</div></div>'
+               + '<div class="scr-card"><div class="k">NIA Answers</div><div class="v">Safe to bunk</div><div class="d">OS attendance stays at 90.4% — still well above the 75% rule.</div><div style="margin-top:8px"><span class="pill-tag">VERIFIED · ON-DEVICE</span></div></div>'
+          },
+          {
+            name: "Organize",
+            desc: "Deadlines become priority tasks, free periods become study blocks — your whole semester, sorted into one calm list.",
+            chips: ["Priority tasks", "Auto scheduling"],
+            scr: '<div class="scr-card"><div class="k">Priority Tasks</div><div class="task-row"><span class="tick">✓</span>DSA assignment submitted<span class="when">DONE</span></div><div class="task-row"><span class="tick open"></span>DBMS lab record printout<span class="when">2:00 PM</span></div><div class="task-row"><span class="tick open"></span>Revise OS Unit 3 notes<span class="when">EVENING</span></div></div>'
+               + '<div class="scr-card"><div class="k">Next Class · In 25 min</div><div class="v">Operating Systems</div><div class="d">LH-3 · Block B</div></div>'
+          },
+          {
+            name: "Assist",
+            desc: "Everyday help without the awkwardness — split a hostel dinner in one line and let NIA generate the UPI settle links.",
+            chips: ["Bill splitting", "1-tap UPI settle"],
+            scr: '<div class="scr-card"><div class="k">Hostel Dinner Split</div><div class="v">₹1,200 ÷ 4 friends</div><div class="split-row"><span>You</span><b>₹300 · paid</b></div><div class="split-row"><span>Rahul</span><b>₹300 · owes you</b></div><div class="split-row"><span>Kabir</span><b>₹300 · owes you</b></div><div class="split-row"><span>Omkar</span><b>₹300 · settled</b></div></div>'
+               + '<div class="scr-card"><div class="k">Campus Ledger</div><div class="d" style="font-size:12.5px;color:#2a2a2e">1-tap UPI settle links generated for everyone.</div><div style="margin-top:8px"><span class="pill-tag">LEDGER UPDATED</span></div></div>'
+          },
+          {
+            name: "Take Action",
+            desc: "NIA does not just inform — it queues verified actions for you: pins the link, sets the reminder, creates the task. You just approve.",
+            chips: ["Verified action queue", "One-tap approve"],
+            scr: '<div class="scr-card"><div class="k">Action Queued</div><div class="v">Exam fee submission</div><div class="task-row"><span class="tick">✓</span>Portal link pinned</div><div class="task-row"><span class="tick">✓</span>Reminder set — Friday 4:00 PM</div><div class="task-row"><span class="tick">✓</span>Task added to priorities</div><div style="margin-top:8px"><span class="pill-tag">QUEUED · VERIFIED</span></div></div>'
+          }
+        ];
+        var abilityBtns = document.querySelectorAll(".ability-btn");
+        var abilityScr = document.getElementById("abilityScr");
+        var abilityPhoneTitle = document.getElementById("abilityPhoneTitle");
+        var abilityNum = document.getElementById("abilityNum");
+        var abilityTitle = document.getElementById("abilityTitle");
+        var abilityDesc = document.getElementById("abilityDesc");
+        var abilityChips = document.getElementById("abilityChips");
+        var abilityIdx = 0, abilityTimer = null;
+        function showAbility(i) {
+          abilityIdx = i;
+          var a = ABILITIES[i];
+          abilityBtns.forEach(function (btn, j) {
+            btn.classList.toggle("on", j === i);
+            btn.setAttribute("aria-pressed", j === i ? "true" : "false");
+          });
+          abilityPhoneTitle.textContent = "NIA · " + a.name;
+          abilityScr.innerHTML = a.scr;
+          abilityScr.classList.remove("swap");
+          void abilityScr.offsetWidth; /* restart the fade-in */
+          abilityScr.classList.add("swap");
+          abilityNum.textContent = "ABILITY " + (i + 1 < 10 ? "0" : "") + (i + 1) + " / 11";
+          abilityTitle.textContent = a.name;
+          abilityDesc.textContent = a.desc;
+          abilityChips.innerHTML = a.chips.map(function (c) { return "<span>" + c + "</span>"; }).join("");
+        }
+        function stopAbilityCycle() {
+          if (abilityTimer) { clearInterval(abilityTimer); abilityTimer = null; }
+        }
+        abilityBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            stopAbilityCycle();
+            showAbility(parseInt(btn.getAttribute("data-ability"), 10));
+          });
+        });
+        showAbility(0);
+        if (!reduced) {
+          abilityTimer = setInterval(function () {
+            showAbility((abilityIdx + 1) % ABILITIES.length);
+          }, 4200);
+        }
+
+        /* ---------- subtle 3D tilt on value cards ---------- */
+        if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+          document.querySelectorAll("[data-tilt]").forEach(function (card) {
+            card.addEventListener("pointermove", function (e) {
+              var r = card.getBoundingClientRect();
+              var x = (e.clientX - r.left) / r.width - 0.5;
+              var y = (e.clientY - r.top) / r.height - 0.5;
+              card.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-4px)";
+            });
+            card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+          });
+        }
+
+        /* ---------- case studies carousel ---------- */
+        var track = document.getElementById("caseTrack");
+        var slides = track.children.length;
+        var dotsBox = document.getElementById("caseDots");
+        var idx = 0, autoTimer = null;
+        for (var d = 0; d < slides; d++) {
+          var b = document.createElement("button");
+          b.setAttribute("aria-label", "Go to story " + (d + 1));
+          (function (n) { b.addEventListener("click", function () { go(n); restart(); }); })(d);
+          dotsBox.appendChild(b);
+        }
+        var dots = dotsBox.children;
+        function go(n) {
+          idx = (n + slides) % slides;
+          track.style.transform = "translateX(-" + idx * 100 + "%)";
+          for (var i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === idx);
+        }
+        function restart() {
+          if (autoTimer) clearInterval(autoTimer);
+          if (!reduced) autoTimer = setInterval(function () { go(idx + 1); }, 6500);
+        }
+        document.getElementById("casePrev").addEventListener("click", function () { go(idx - 1); restart(); });
+        document.getElementById("caseNext").addEventListener("click", function () { go(idx + 1); restart(); });
+        go(0); restart();
+
+        /* ---------- FAQ accordion ---------- */
+        document.querySelectorAll(".faq").forEach(function (faq) {
+          var q = faq.querySelector(".faq-q");
+          var a = faq.querySelector(".faq-a");
+          q.addEventListener("click", function () {
+            var open = faq.classList.toggle("open");
+            q.setAttribute("aria-expanded", open ? "true" : "false");
+            a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+          });
+        });
+
+        /* ---------- pricing toggle ---------- */
+        var tgM = document.getElementById("tgMonthly");
+        var tgA = document.getElementById("tgAnnually");
+        if (tgM && tgA) {
+          var periodSmalls = document.querySelectorAll(".price-amt small[data-m]");
+          function setPeriod(annual) {
+            tgM.classList.toggle("on", !annual);
+            tgA.classList.toggle("on", annual);
+            periodSmalls.forEach(function (s) {
+              s.textContent = annual ? s.getAttribute("data-y") : s.getAttribute("data-m");
+            });
+          }
+          tgM.addEventListener("click", function () { setPeriod(false); });
+          tgA.addEventListener("click", function () { setPeriod(true); });
+        }
+
+        /* ---------- team row arrows ---------- */
+        var teamGrid = document.getElementById("teamGrid");
+        var teamPrev = document.getElementById("teamPrev");
+        var teamNext = document.getElementById("teamNext");
+        if (teamGrid && teamPrev && teamNext) {
+          teamPrev.addEventListener("click", function () { teamGrid.scrollBy({ left: -330, behavior: "smooth" }); });
+          teamNext.addEventListener("click", function () { teamGrid.scrollBy({ left: 330, behavior: "smooth" }); });
+        }
+
+        /* ---------- custom cursor: dot + trailing glow ring, native arrow hidden ---------- */
+        if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+          var cDot = document.getElementById("cursorDot");
+          var cRing = document.getElementById("cursorRing");
+          document.body.classList.add("custom-cursor");
+          var curX = -100, curY = -100, ringX = -100, ringY = -100, curShown = false;
+          window.addEventListener("pointermove", function (e) {
+            curX = e.clientX; curY = e.clientY;
+            if (!curShown) {
+              curShown = true;
+              ringX = curX; ringY = curY;
+              document.body.classList.add("cursor-on");
+            }
+            cDot.style.transform = "translate(" + curX + "px," + curY + "px) translate(-50%,-50%)";
+          }, { passive: true });
+          document.documentElement.addEventListener("mouseleave", function () {
+            document.body.classList.remove("cursor-on");
+            curShown = false;
+          });
+          window.addEventListener("pointerdown", function () { cRing.classList.add("press"); });
+          window.addEventListener("pointerup", function () { cRing.classList.remove("press"); });
+          var clickSel = "a, button, input, select, textarea, summary, label, [data-tilt], [role='button']";
+          document.addEventListener("pointerover", function (e) {
+            if (e.target.closest(clickSel)) { cRing.classList.add("hovering"); cDot.classList.add("hovering"); }
+          });
+          document.addEventListener("pointerout", function (e) {
+            if (e.target.closest(clickSel)) { cRing.classList.remove("hovering"); cDot.classList.remove("hovering"); }
+          });
+          (function cursorLoop() {
+            ringX += (curX - ringX) * 0.2;
+            ringY += (curY - ringY) * 0.2;
+            cRing.style.transform = "translate(" + ringX + "px," + ringY + "px) translate(-50%,-50%)";
+            requestAnimationFrame(cursorLoop);
+          })();
+        }
+
+        /* ---------- hero 3D: organic noise-displaced glossy form (Three.js) ---------- */
+        (function initHero3D() {
+          var holder = document.getElementById("hero3d");
+          if (!holder || typeof THREE === "undefined") return;
+          var fallback = document.getElementById("heroFallback");
+          try {
+            var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.15;
+            holder.appendChild(renderer.domElement);
+            var canvas = renderer.domElement;
+
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+            camera.position.set(0, 0, 6.2);
+
+            /* --- procedural studio environment: bright softboxes on near-black,
+                   so the clearcoat picks up long white specular streaks along the folds --- */
+            var envC = document.createElement("canvas");
+            envC.width = 1024; envC.height = 512;
+            var g = envC.getContext("2d");
+            var grad = g.createLinearGradient(0, 0, 0, 512);
+            grad.addColorStop(0, "#3a3a40"); grad.addColorStop(0.45, "#101013"); grad.addColorStop(1, "#000000");
+            g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
+            function softbox(x, y, w, h, color, alpha) {
+              var rg = g.createRadialGradient(x, y, 0, x, y, Math.max(w, h));
+              rg.addColorStop(0, color); rg.addColorStop(1, "rgba(0,0,0,0)");
+              g.save(); g.globalAlpha = alpha; g.fillStyle = rg;
+              g.fillRect(x - w * 1.6, y - h * 1.6, w * 3.2, h * 3.2); g.restore();
+            }
+            softbox(250, 110, 190, 60, "rgba(255,255,255,1)", 1);      /* key strip, top left */
+            softbox(770, 90, 150, 52, "rgba(255,255,255,1)", 0.95);    /* key strip, top right */
+            softbox(512, 40, 260, 44, "rgba(255,255,255,1)", 0.9);     /* top band */
+            softbox(90, 300, 90, 130, "rgba(242,179,228,1)", 0.55);    /* pastel pink rim, left */
+            softbox(940, 310, 90, 130, "rgba(169,205,245,1)", 0.55);   /* pastel blue rim, right */
+            softbox(512, 470, 320, 40, "rgba(251,233,167,1)", 0.35);   /* faint gold floor bounce */
+            softbox(660, 210, 60, 60, "rgba(255,255,255,1)", 0.85);    /* small hard highlight */
+            var envTex = new THREE.CanvasTexture(envC);
+            envTex.mapping = THREE.EquirectangularReflectionMapping;
+            var pmrem = new THREE.PMREMGenerator(renderer);
+            scene.environment = pmrem.fromEquirectangular(envTex).texture;
+
+            /* --- compact 3D simplex noise (Ashima / Ian McEwan, MIT) --- */
+            var F3 = 1 / 3, G3 = 1 / 6;
+            var perm = new Uint8Array(512), p8 = new Uint8Array(256);
+            (function () {
+              var seed = 1337, i, j, tmp;
+              var arr = []; for (i = 0; i < 256; i++) arr[i] = i;
+              for (i = 255; i > 0; i--) {
+                seed = (seed * 16807) % 2147483647;
+                j = seed % (i + 1); tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+              }
+              for (i = 0; i < 256; i++) { p8[i] = arr[i]; perm[i] = arr[i]; perm[i + 256] = arr[i]; }
+            })();
+            var grad3 = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
+            function snoise(x, y, z) {
+              var s = (x + y + z) * F3;
+              var i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s);
+              var t = (i + j + k) * G3;
+              var x0 = x - (i - t), y0 = y - (j - t), z0 = z - (k - t);
+              var i1, j1, k1, i2, j2, k2;
+              if (x0 >= y0) {
+                if (y0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 1; k2 = 0; }
+                else if (x0 >= z0) { i1 = 1; j1 = 0; k1 = 0; i2 = 1; j2 = 0; k2 = 1; }
+                else { i1 = 0; j1 = 0; k1 = 1; i2 = 1; j2 = 0; k2 = 1; }
+              } else {
+                if (y0 < z0) { i1 = 0; j1 = 0; k1 = 1; i2 = 0; j2 = 1; k2 = 1; }
+                else if (x0 < z0) { i1 = 0; j1 = 1; k1 = 0; i2 = 0; j2 = 1; k2 = 1; }
+                else { i1 = 0; j1 = 1; k1 = 0; i2 = 1; j2 = 1; k2 = 0; }
+              }
+              var x1 = x0 - i1 + G3, y1 = y0 - j1 + G3, z1 = z0 - k1 + G3;
+              var x2 = x0 - i2 + 2 * G3, y2 = y0 - j2 + 2 * G3, z2 = z0 - k2 + 2 * G3;
+              var x3 = x0 - 1 + 3 * G3, y3 = y0 - 1 + 3 * G3, z3 = z0 - 1 + 3 * G3;
+              var ii = i & 255, jj = j & 255, kk = k & 255;
+              var n = 0, t0, gi, t1, t2, t3;
+              t0 = 0.6 - x0 * x0 - y0 * y0 - z0 * z0;
+              if (t0 > 0) { gi = perm[ii + perm[jj + perm[kk]]] % 12; t0 *= t0; n += t0 * t0 * (grad3[gi][0] * x0 + grad3[gi][1] * y0 + grad3[gi][2] * z0); }
+              t1 = 0.6 - x1 * x1 - y1 * y1 - z1 * z1;
+              if (t1 > 0) { gi = perm[ii + i1 + perm[jj + j1 + perm[kk + k1]]] % 12; t1 *= t1; n += t1 * t1 * (grad3[gi][0] * x1 + grad3[gi][1] * y1 + grad3[gi][2] * z1); }
+              t2 = 0.6 - x2 * x2 - y2 * y2 - z2 * z2;
+              if (t2 > 0) { gi = perm[ii + i2 + perm[jj + j2 + perm[kk + k2]]] % 12; t2 *= t2; n += t2 * t2 * (grad3[gi][0] * x2 + grad3[gi][1] * y2 + grad3[gi][2] * z2); }
+              t3 = 0.6 - x3 * x3 - y3 * y3 - z3 * z3;
+              if (t3 > 0) { gi = perm[ii + 1 + perm[jj + 1 + perm[kk + 1]]] % 12; t3 *= t3; n += t3 * t3 * (grad3[gi][0] * x3 + grad3[gi][1] * y3 + grad3[gi][2] * z3); }
+              return 32 * n;
+            }
+            function fbm(x, y, z) {
+              return snoise(x, y, z) * 0.62
+                   + snoise(x * 2.15 + 5.2, y * 2.15 + 1.3, z * 2.15 + 2.8) * 0.26
+                   + snoise(x * 4.4 + 9.1, y * 4.4 + 3.7, z * 4.4 + 7.4) * 0.12;
+            }
+
+            /* --- heavily noise-displaced knot: reads as a folded, crumpled mass --- */
+            var geo = new THREE.TorusKnotGeometry(1.22, 0.52, 260, 42, 2, 3);
+            geo.computeVertexNormals();
+            var posAttr = geo.attributes.position;
+            var norAttr = geo.attributes.normal;
+            var count = posAttr.count;
+            var base = new Float32Array(posAttr.array);
+            var baseN = new Float32Array(norAttr.array);
+            var FREQ = 1.05, AMP = 0.46;
+            function displace(time) {
+              var arr = posAttr.array;
+              for (var v = 0; v < count; v++) {
+                var ix = v * 3;
+                var bx = base[ix], by = base[ix + 1], bz = base[ix + 2];
+                var d = fbm(bx * FREQ + time * 0.14, by * FREQ + time * 0.11, bz * FREQ - time * 0.09) * AMP;
+                arr[ix]     = bx + baseN[ix] * d;
+                arr[ix + 1] = by + baseN[ix + 1] * d;
+                arr[ix + 2] = bz + baseN[ix + 2] * d;
+              }
+              posAttr.needsUpdate = true;
+              geo.computeVertexNormals();
+            }
+            displace(0);
+
+            var mat = new THREE.MeshPhysicalMaterial({
+              color: 0x0a0a0c, metalness: 0.15, roughness: 0.34,
+              clearcoat: 1, clearcoatRoughness: 0.16,
+              envMapIntensity: 1.35
+            });
+            var form = new THREE.Mesh(geo, mat);
+            form.rotation.set(0.35, -0.5, 0.12);
+            scene.add(form);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.18));
+            function pLight(color, intensity, x, y, z) {
+              var L = new THREE.PointLight(color, intensity, 60);
+              L.position.set(x, y, z); scene.add(L); return L;
+            }
+            pLight(0xffffff, 1.1, 4, 5, 6);
+            pLight(0xf2b3e4, 0.8, -6, 2, 3);   /* pastel pink rim */
+            pLight(0xa9cdf5, 0.8, 6, -3, 2);   /* pastel blue rim */
+
+            var mx = 0, my = 0, tx = 0, ty = 0;
+            var viewAspect = 1;
+            if (window.matchMedia("(pointer: fine)").matches) {
+              window.addEventListener("pointermove", function (e) {
+                tx = (e.clientX / window.innerWidth - 0.5) * 2;
+                ty = (e.clientY / window.innerHeight - 0.5) * 2;
+              }, { passive: true });
+            }
+            function size() {
+              var w = holder.clientWidth, h = holder.clientHeight;
+              renderer.setSize(w, h, false);
+              viewAspect = w / Math.max(h, 1);
+              camera.aspect = viewAspect;
+              /* narrow portrait frames: pull the camera back so the form keeps
+                 its width instead of being cropped by the tight horizontal FOV */
+              camera.position.z = viewAspect >= 1 ? 6.2 : 6.2 / Math.pow(Math.max(viewAspect, 0.42), 0.65);
+              camera.updateProjectionMatrix();
+            }
+            size();
+            window.addEventListener("resize", size);
+
+            var running = true;
+            new IntersectionObserver(function (en) { running = en[0].isIntersecting; }).observe(holder);
+
+            var clock = new THREE.Clock();
+            var frame = 0;
+            (function loop() {
+              requestAnimationFrame(loop);
+              if (!running) return;
+              var t = clock.getElapsedTime();
+              if (!reduced && (frame++ & 1) === 0) displace(t);   /* morph at half rate — folds keep breathing, phones stay smooth */
+              mx += (tx - mx) * 0.045;
+              my += (ty - my) * 0.045;
+              var sc = window.scrollY || 0;
+              form.rotation.x = 0.35 + Math.sin(t * 0.11) * 0.16 + my * 0.3;
+              form.rotation.y = -0.5 + t * 0.09 + mx * 0.45;
+              form.rotation.z = 0.12 + Math.sin(t * 0.07) * 0.08;
+              form.position.y = -0.12 + Math.min(sc * 0.0011, 0.55);
+              /* wide frames: scale the form up so the silk spreads across the
+                 full hero ratio instead of sitting inside a central square */
+              var fill = viewAspect > 1 ? Math.min(1 + (viewAspect - 1) * 0.32, 1.38) : 1;
+              var s = (1.14 - Math.min(sc * 0.00022, 0.16)) * fill;
+              form.scale.set(s, s, s);
+              renderer.render(scene, camera);
+            })();
+
+            canvas.classList.add("on");
+            if (fallback) fallback.style.opacity = "0";
+          } catch (err) {
+            /* WebGL unavailable — the organic sculpture artwork stays as the hero visual */
+          }
+        })();
+      })();
+    </script>
+
+    <!-- ================= PatternWaves (React Bits) — vanilla JS + ogl port ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/ogl@0.0.60/dist/ogl.umd.js"></script>
+    <script>
+      (function () {
+        if (!window.ogl) return;
+
+        /* PatternWaves by React Bits (reactbits.dev) — preset "silk", adapted from the
+           original React + ogl source to vanilla JS. Same shaders, same ripple physics:
+           white dot pattern over draped silk folds, transparent background, edges fade,
+           cursor wake + click splash, intro fade-in. If WebGL2 is unavailable the
+           layers simply stay empty and the page is unchanged. */
+        var WAVE_UNIT = 520;
+        var RIPPLE_CELL = 8;
+        var RIPPLE_RATE = 60;
+        var PIXEL_BUDGET = 4.5e6;
+        var INTRO_SECONDS = 2;
+
+        function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+
+        var passVertex = `#version 300 es
+in vec2 position;
+void main() {
+  gl_Position = vec4(position, 0.0, 1.0);
+}
+`;
+
+        var fieldFragment = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uSize;
+uniform float uDpr;
+uniform vec2 uOrigin;
+uniform vec2 uPitch;
+uniform int uWave;
+uniform float uTime;
+uniform float uUnit;
+uniform vec2 uHeading;
+uniform float uAmp;
+uniform float uDepth;
+uniform vec3 uLight;
+uniform float uShine;
+uniform float uContrast;
+uniform float uInk;
+uniform float uOpacity;
+uniform int uFade;
+uniform float uFadeSize;
+uniform float uAppear;
+uniform sampler2D tRipple;
+uniform float uRipple;
+out vec4 fragColor;
+
+const float FOLDS = 5.5;
+
+uvec3 scramble(uvec3 v) {
+  v = v * 1664525u + 1013904223u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  v ^= v >> 16u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  return v;
+}
+
+vec3 lattice(vec3 corner) {
+  uvec3 h = scramble(uvec3(ivec3(corner) + 4096));
+  return vec3(h & 65535u) / 32767.5 - 1.0;
+}
+
+float gradientNoise(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = p - i;
+  vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  float n000 = dot(lattice(i), f);
+  float n100 = dot(lattice(i + vec3(1.0, 0.0, 0.0)), f - vec3(1.0, 0.0, 0.0));
+  float n010 = dot(lattice(i + vec3(0.0, 1.0, 0.0)), f - vec3(0.0, 1.0, 0.0));
+  float n110 = dot(lattice(i + vec3(1.0, 1.0, 0.0)), f - vec3(1.0, 1.0, 0.0));
+  float n001 = dot(lattice(i + vec3(0.0, 0.0, 1.0)), f - vec3(0.0, 0.0, 1.0));
+  float n101 = dot(lattice(i + vec3(1.0, 0.0, 1.0)), f - vec3(1.0, 0.0, 1.0));
+  float n011 = dot(lattice(i + vec3(0.0, 1.0, 1.0)), f - vec3(0.0, 1.0, 1.0));
+  float n111 = dot(lattice(i + vec3(1.0, 1.0, 1.0)), f - vec3(1.0, 1.0, 1.0));
+  return mix(
+    mix(mix(n000, n100, u.x), mix(n010, n110, u.x), u.y),
+    mix(mix(n001, n101, u.x), mix(n011, n111, u.x), u.y),
+    u.z
+  );
+}
+
+vec2 turn(vec2 v, float angle) {
+  float c = cos(angle);
+  float s = sin(angle);
+  return vec2(c * v.x - s * v.y, s * v.x + c * v.y);
+}
+
+float surface(vec2 p, float t) {
+  if (uWave == 0) {
+    vec2 side = vec2(-uHeading.y, uHeading.x);
+    float u = dot(p, uHeading);
+    float v = dot(p, side);
+    float bend = gradientNoise(vec3(v * 0.85, u * 0.3, t * 0.05)) * 1.7 + 0.4 * sin(v * 1.6 + t * 0.2);
+    float phase = u * FOLDS + bend - t * 0.45;
+    float swell = 0.6 + 0.4 * gradientNoise(vec3(u * 0.55 + 3.0, v * 0.45, t * 0.04));
+    float fold = sin(phase) + 0.32 * sin(2.0 * phase + 1.3);
+    float ripple = 0.16 * sin(u * FOLDS * 2.5 + bend * 1.9 - t * 0.9 + 2.1);
+    return (fold + ripple) * swell;
+  }
+  if (uWave == 1) {
+    float bend = gradientNoise(vec3(p * 0.6, t * 0.05)) * 0.6;
+    float phase = dot(p, uHeading) * 15.0 + bend * 2.2 - t * 1.4;
+    float swell = sin(phase) + 0.3 * sin(2.0 * phase - 0.8);
+    float roll = 0.75 + 0.25 * gradientNoise(vec3(p * 0.9 + 11.0, t * 0.05));
+    return 0.8 * swell * roll;
+  }
+  float r = length(p + uHeading * 1.2);
+  float bend = gradientNoise(vec3(p * 1.2, t * 0.05)) * 0.1;
+  return sin((r + bend) * 9.0 - t * 1.8) * (0.45 + 0.55 * exp(-(r - 0.6) * 0.8));
+}
+
+float heightAt(vec2 css) {
+  float h = surface((css - 0.5 * uSize) / uUnit, uTime) * uAmp;
+  if (uRipple > 0.0) h += texture(tRipple, css / uSize).r * uRipple;
+  return h;
+}
+
+void main() {
+  vec2 cell = floor(gl_FragCoord.xy);
+  vec2 center = uOrigin + (cell + 0.5) * uPitch;
+  vec2 css = center / uDpr;
+  vec2 uv = css / uSize;
+  float e = max(uPitch.y / uDpr, 4.0);
+  float h = heightAt(css);
+  float hx = (heightAt(css + vec2(e, 0.0)) - heightAt(css - vec2(e, 0.0))) / (2.0 * e);
+  float hy = (heightAt(css + vec2(0.0, e)) - heightAt(css - vec2(0.0, e))) / (2.0 * e);
+  vec2 grad = vec2(hx, hy) * uUnit * uDepth * 0.4;
+  vec3 n = normalize(vec3(-grad, 1.0));
+  float diffuse = clamp(dot(n, uLight), 0.0, 1.0);
+  vec3 halfway = normalize(uLight + vec3(0.0, 0.0, 1.0));
+  float spec = pow(clamp(dot(n, halfway), 0.0, 1.0), 160.0) * uShine * 1.15;
+  float hollow = 0.7 + 0.3 * clamp(h * 0.5 + 0.5, 0.0, 1.0);
+  float tone = clamp(diffuse * hollow * 0.78 + spec, 0.0, 1.0);
+  tone = clamp((tone - 0.42) * uContrast + 0.42, 0.0, 1.0);
+  float level = uInk > 0.5 ? pow(clamp(1.0 - tone / 0.46, 0.0, 1.0), 2.4) * 0.72 : pow(tone, 2.2);
+  float emphasis = uInk > 0.5 ? smoothstep(0.55, 0.95, level) : clamp(spec * 1.6, 0.0, 1.0);
+  float fade = 1.0;
+  vec2 c = uv * 2.0 - 1.0;
+  if (uFade == 1) {
+    fade = 1.0 - smoothstep(1.0 - uFadeSize, 1.18, length(c));
+  } else if (uFade == 2) {
+    fade = mix(0.05, 1.0, smoothstep(0.08, 0.08 + uFadeSize, length(c * vec2(1.0, 1.35))));
+  } else if (uFade == 3) {
+    fade = smoothstep(0.0, uFadeSize, uv.y);
+  } else if (uFade == 4) {
+    fade = smoothstep(0.0, uFadeSize, 1.0 - uv.y);
+  }
+  float reach = length(css - 0.5 * uSize) / max(0.5 * length(uSize), 1.0);
+  float appear = smoothstep(reach - 0.05, reach + 0.3, uAppear * 1.35);
+  float alpha = uOpacity * fade * appear * (0.22 + 0.78 * level);
+  float lift = clamp(h * uDepth * 0.42, -0.48, 0.48);
+  fragColor = vec4(level, alpha, emphasis, lift + 0.5);
+}
+`;
+
+        var rippleFragment = `#version 300 es
+precision highp float;
+uniform sampler2D tState;
+uniform vec2 uTexel;
+uniform vec2 uSize;
+uniform vec2 uFrom;
+uniform vec2 uTo;
+uniform float uRadius;
+uniform float uImpulse;
+uniform float uDamping;
+out vec4 fragColor;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy * uTexel;
+  vec2 state = texture(tState, uv).rg;
+  float left = texture(tState, uv - vec2(uTexel.x, 0.0)).r;
+  float right = texture(tState, uv + vec2(uTexel.x, 0.0)).r;
+  float below = texture(tState, uv - vec2(0.0, uTexel.y)).r;
+  float above = texture(tState, uv + vec2(0.0, uTexel.y)).r;
+  float next = ((left + right + below + above) * 0.5 - state.g) * uDamping;
+  vec2 p = uv * uSize;
+  vec2 segment = uTo - uFrom;
+  float along = clamp(dot(p - uFrom, segment) / max(dot(segment, segment), 1e-4), 0.0, 1.0);
+  float d = length(p - uFrom - segment * along) / uRadius;
+  next -= uImpulse * exp(-d * d * 2.0);
+  fragColor = vec4(next, state.r, 0.0, 1.0);
+}
+`;
+
+        var markFragment = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D tField;
+uniform sampler2D tAtlas;
+uniform vec2 uOrigin;
+uniform vec2 uPitch;
+uniform vec2 uGrid;
+uniform int uPattern;
+uniform float uMarkSize;
+uniform float uStroke;
+uniform vec3 uColor;
+uniform vec3 uAccent;
+uniform vec4 uBackground;
+uniform vec3 uAtlas;
+out vec4 fragColor;
+
+float box(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+float coverage(vec2 local, float level) {
+  float span = uPitch.y * uMarkSize;
+  float area = max(sqrt(level), 0.14);
+  if (uPattern == 0) {
+    return clamp(0.5 - (length(local) - 0.5 * span * area), 0.0, 1.0);
+  }
+  if (uPattern == 1) {
+    float extent = 0.5 * span * area;
+    return clamp(0.5 - box(local, vec2(extent), extent * 0.3), 0.0, 1.0);
+  }
+  if (uPattern == 2) {
+    float arm = 0.5 * span * mix(0.3, 1.0, level);
+    float width = 0.5 * uStroke;
+    return clamp(0.5 - min(box(local, vec2(arm, width), width), box(local, vec2(width, arm), width)), 0.0, 1.0);
+  }
+  if (uAtlas.z < 1.0) return 0.0;
+  vec2 g = local / span + 0.5;
+  if (g.x < 0.0 || g.y < 0.0 || g.x > 1.0 || g.y > 1.0) return 0.0;
+  float index = min(floor(level * uAtlas.z), uAtlas.z - 1.0);
+  vec2 tile = vec2(mod(index, uAtlas.x), floor(index / uAtlas.x));
+  vec2 atlasUv = (tile + vec2(g.x, 1.0 - g.y)) / uAtlas.xy;
+  vec2 texel = 1.0 / (span * uAtlas.xy);
+  return textureGrad(tAtlas, atlasUv, vec2(texel.x, 0.0), vec2(0.0, texel.y)).a;
+}
+
+vec4 lineInk(vec2 rel) {
+  float fx = rel.x / uPitch.x - 0.5;
+  float c0 = clamp(floor(fx), 0.0, uGrid.x - 1.0);
+  float c1 = min(c0 + 1.0, uGrid.x - 1.0);
+  float t = clamp(fx - c0, 0.0, 1.0);
+  float row = floor(rel.y / uPitch.y);
+  vec4 ink = vec4(0.0);
+  for (int k = -1; k <= 1; k++) {
+    float cy = row + float(k);
+    if (cy < 0.0 || cy >= uGrid.y) continue;
+    vec4 a = texelFetch(tField, ivec2(int(c0), int(cy)), 0);
+    vec4 b = texelFetch(tField, ivec2(int(c1), int(cy)), 0);
+    vec4 f = mix(a, b, t);
+    if (f.g < 0.002) continue;
+    float y = (cy + 0.5 + f.a - 0.5) * uPitch.y;
+    float slope = (b.a - a.a) * uPitch.y / uPitch.x;
+    float thickness = max(uStroke, uPitch.y * uMarkSize * f.r);
+    float d = abs(rel.y - y) / sqrt(1.0 + slope * slope) - 0.5 * thickness;
+    float alpha = clamp(0.5 - d, 0.0, 1.0) * f.g;
+    if (alpha > ink.a) ink = vec4(mix(uColor, uAccent, f.b) * alpha, alpha);
+  }
+  return ink;
+}
+
+void main() {
+  vec2 rel = gl_FragCoord.xy - uOrigin;
+  vec4 background = vec4(uBackground.rgb * uBackground.a, uBackground.a);
+  vec4 ink = vec4(0.0);
+  if (uPattern == 3) {
+    ink = lineInk(rel);
+  } else {
+    float cx = floor(rel.x / uPitch.x);
+    float row = floor(rel.y / uPitch.y);
+    if (cx >= 0.0 && cx < uGrid.x) {
+      for (int k = -1; k <= 1; k++) {
+        float cy = row + float(k);
+        if (cy < 0.0 || cy >= uGrid.y) continue;
+        vec4 f = texelFetch(tField, ivec2(int(cx), int(cy)), 0);
+        if (f.g < 0.002) continue;
+        vec2 center = (vec2(cx, cy) + 0.5) * uPitch + vec2(0.0, (f.a - 0.5) * uPitch.y);
+        float alpha = coverage(rel - center, f.r) * f.g;
+        if (alpha > ink.a) ink = vec4(mix(uColor, uAccent, f.b) * alpha, alpha);
+      }
+    }
+  }
+  fragColor = ink + background * (1.0 - ink.a);
+}
+`;
+
+        function createPatternWaves(container, instanceOpacity) {
+          var OGL = window.ogl;
+          /* "silk" preset + the requested props */
+          var S = {
+            pattern: 0, wave: 0, spacing: 9, markSize: 0.95, depth: 0.95, light: 0,
+            shine: 0.8, contrast: 1.2, speed: 0.35, scale: 1, direction: 20,
+            color: [1, 1, 1], background: [0, 0, 0, 0], opacity: instanceOpacity,
+            fade: 1, fadeSize: 0.5, interactive: true, cursorSize: 50, cursorStrength: 0.6, intro: true
+          };
+
+          var renderer = new OGL.Renderer({ alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+          var gl = renderer.gl;
+          if (!renderer.isWebgl2) {
+            var lose = gl.getExtension("WEBGL_lose_context");
+            if (lose) lose.loseContext();
+            return;
+          }
+          gl.clearColor(0, 0, 0, 0);
+          var canvas = gl.canvas;
+          canvas.style.display = "block";
+          canvas.style.width = "100%";
+          canvas.style.height = "100%";
+          canvas.setAttribute("aria-hidden", "true");
+          container.appendChild(canvas);
+
+          var geometry = new OGL.Triangle(gl);
+          var blank = new OGL.Texture(gl);
+          var floatTargets = !!gl.getExtension("EXT_color_buffer_float");
+
+          function dispose(target) {
+            gl.deleteFramebuffer(target.buffer);
+            gl.deleteTexture(target.textures[0].texture);
+          }
+          function fieldTargetFor(w, h) {
+            return new OGL.RenderTarget(gl, { width: w, height: h, depth: false, minFilter: gl.NEAREST, magFilter: gl.NEAREST });
+          }
+          function rippleTargetFor(w, h) {
+            return new OGL.RenderTarget(gl, {
+              width: w, height: h, depth: false,
+              type: gl.HALF_FLOAT, format: gl.RGBA, internalFormat: gl.RGBA16F,
+              minFilter: gl.LINEAR, magFilter: gl.LINEAR
+            });
+          }
+
+          var fieldTarget = fieldTargetFor(1, 1);
+          var ripple = null;
+
+          var fieldUniforms = {
+            uSize: { value: [1, 1] }, uDpr: { value: 1 }, uOrigin: { value: [0, 0] },
+            uPitch: { value: [1, 1] }, uWave: { value: 0 }, uTime: { value: 0 },
+            uUnit: { value: WAVE_UNIT }, uHeading: { value: [1, 0] }, uAmp: { value: 0 },
+            uDepth: { value: 0.5 }, uLight: { value: [0, 0, 1] }, uShine: { value: 0.8 },
+            uContrast: { value: 1 }, uInk: { value: 0 }, uOpacity: { value: 1 },
+            uFade: { value: 0 }, uFadeSize: { value: 0.5 }, uAppear: { value: 0 },
+            tRipple: { value: blank }, uRipple: { value: 0 }
+          };
+          var fieldMesh = new OGL.Mesh(gl, {
+            geometry: geometry,
+            program: new OGL.Program(gl, { vertex: passVertex, fragment: fieldFragment, uniforms: fieldUniforms, depthTest: false, depthWrite: false })
+          });
+
+          var rippleUniforms = {
+            tState: { value: blank }, uTexel: { value: [1, 1] }, uSize: { value: [1, 1] },
+            uFrom: { value: [0, 0] }, uTo: { value: [0, 0] }, uRadius: { value: 40 },
+            uImpulse: { value: 0 }, uDamping: { value: 0.975 }
+          };
+          var rippleMesh = new OGL.Mesh(gl, {
+            geometry: geometry,
+            program: new OGL.Program(gl, { vertex: passVertex, fragment: rippleFragment, uniforms: rippleUniforms, depthTest: false, depthWrite: false })
+          });
+
+          var markUniforms = {
+            tField: { value: fieldTarget.textures[0] }, tAtlas: { value: blank },
+            uOrigin: { value: [0, 0] }, uPitch: { value: [1, 1] }, uGrid: { value: [1, 1] },
+            uPattern: { value: 0 }, uMarkSize: { value: 0.9 }, uStroke: { value: 2 },
+            uColor: { value: [1, 1, 1] }, uAccent: { value: [1, 1, 1] },
+            uBackground: { value: [0, 0, 0, 1] }, uAtlas: { value: [1, 1, 0] }
+          };
+          var markMesh = new OGL.Mesh(gl, {
+            geometry: geometry,
+            program: new OGL.Program(gl, { vertex: passVertex, fragment: markFragment, uniforms: markUniforms, depthTest: false, depthWrite: false })
+          });
+
+          var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var width = 1, height = 1, raf = 0, last = performance.now();
+          var time = 0, introClock = 0, visible = true, alive = true, dirty = true;
+          var rippleUntil = 0, rippleLive = false, rippleClock = 0, resizePending = false;
+          var pointer = { x: 0, y: 0, inside: false, placed: false, lastX: 0, lastY: 0, burst: 0 };
+
+          function buildRipple() {
+            if (!floatTargets) return;
+            var w = clamp(Math.ceil(width / RIPPLE_CELL), 4, 512);
+            var h = clamp(Math.ceil(height / RIPPLE_CELL), 4, 512);
+            if (ripple && ripple.width === w && ripple.height === h) return;
+            if (ripple) { dispose(ripple.read); dispose(ripple.write); }
+            ripple = { width: w, height: h, read: rippleTargetFor(w, h), write: rippleTargetFor(w, h) };
+            rippleLive = false;
+          }
+
+          function clearRipple() {
+            if (!ripple) return;
+            [ripple.read, ripple.write].forEach(function (target) {
+              renderer.bindFramebuffer(target);
+              gl.viewport(0, 0, target.width, target.height);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+            });
+            renderer.bindFramebuffer();
+          }
+
+          function applyResize() {
+            width = Math.max(1, container.clientWidth);
+            height = Math.max(1, container.clientHeight);
+            renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+            renderer.setSize(width, height);
+            buildRipple();
+            dirty = true;
+          }
+
+          function start() {
+            if (raf || !visible || !alive) return;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+          }
+
+          function resize() { resizePending = true; start(); }
+
+          function stepRipple(field, dt) {
+            rippleClock = Math.min(rippleClock + dt * RIPPLE_RATE, 4);
+            var strength = clamp(S.cursorStrength, 0, 1);
+            var moved = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
+            var impulse = (pointer.inside ? Math.min(moved / 14, 1) * 0.35 * strength : 0) + pointer.burst * strength;
+            pointer.burst = 0;
+            rippleUniforms.uTexel.value = [1 / field.width, 1 / field.height];
+            rippleUniforms.uSize.value = [width, height];
+            rippleUniforms.uFrom.value = [pointer.lastX, height - pointer.lastY];
+            rippleUniforms.uTo.value = [pointer.x, height - pointer.y];
+            rippleUniforms.uRadius.value = clamp(S.cursorSize, 8, 400);
+            while (rippleClock >= 1) {
+              rippleClock -= 1;
+              rippleUniforms.tState.value = field.read.textures[0];
+              rippleUniforms.uImpulse.value = impulse;
+              renderer.render({ scene: rippleMesh, target: field.write, clear: false, frustumCull: false });
+              var next = field.read;
+              field.read = field.write;
+              field.write = next;
+              impulse = 0;
+            }
+            pointer.lastX = pointer.x;
+            pointer.lastY = pointer.y;
+          }
+
+          function frame(now) {
+            raf = 0;
+            if (resizePending) { resizePending = false; applyResize(); }
+            if (!alive) return;
+            var dt = Math.min(0.05, Math.max(1 / 240, (now - last) / 1000));
+            last = now;
+
+            var moving = !reducedMotion && S.speed !== 0;
+            if (moving) time += dt * S.speed;
+            introClock = S.intro && !reducedMotion ? Math.min(1, introClock + dt / INTRO_SECONDS) : 1;
+            var appear = 1 - Math.pow(1 - clamp(introClock / 0.75, 0, 1), 3);
+            var rise = clamp((introClock - 0.1) / 0.9, 0, 1);
+            var amp = rise * rise * (3 - 2 * rise);
+
+            var rippling = S.interactive && !reducedMotion && !!ripple && S.cursorStrength > 0;
+            if (rippling && pointer.inside && !pointer.placed) {
+              pointer.lastX = pointer.x;
+              pointer.lastY = pointer.y;
+              pointer.placed = true;
+            }
+            if (rippling && (pointer.inside || pointer.burst > 0)) rippleUntil = now + 5000;
+            var rippleActive = rippling && now < rippleUntil;
+            if (rippleActive && ripple) { stepRipple(ripple, dt); rippleLive = true; }
+            else if (rippleLive) { clearRipple(); rippleLive = false; }
+
+            var canvasW = gl.canvas.width;
+            var canvasH = gl.canvas.height;
+            var dpr = canvasW / width;
+            var pitchY = Math.max(4, Math.round(clamp(S.spacing, 4, 120) * dpr));
+            var pitchX = pitchY;
+            var cols = Math.min(4096, Math.ceil(canvasW / pitchX) + 1);
+            var rows = Math.min(4096, Math.ceil(canvasH / pitchY) + 2);
+            var origin = [Math.floor((canvasW - cols * pitchX) / 2), Math.floor((canvasH - rows * pitchY) / 2)];
+            if (fieldTarget.width !== cols || fieldTarget.height !== rows) {
+              dispose(fieldTarget);
+              fieldTarget = fieldTargetFor(cols, rows);
+              markUniforms.tField.value = fieldTarget.textures[0];
+            }
+
+            var heading = (S.direction * Math.PI) / 180;
+            var lightAngle = ((S.direction + 180 + clamp(S.light, -90, 90)) * Math.PI) / 180;
+
+            fieldUniforms.uSize.value = [width, height];
+            fieldUniforms.uDpr.value = dpr;
+            fieldUniforms.uOrigin.value = origin;
+            fieldUniforms.uPitch.value = [pitchX, pitchY];
+            fieldUniforms.uWave.value = S.wave;
+            fieldUniforms.uTime.value = time;
+            fieldUniforms.uUnit.value = WAVE_UNIT * clamp(S.scale, 0.2, 5);
+            fieldUniforms.uHeading.value = [Math.cos(heading), Math.sin(heading)];
+            fieldUniforms.uAmp.value = amp;
+            fieldUniforms.uDepth.value = clamp(S.depth, 0, 1.5);
+            fieldUniforms.uLight.value = [Math.cos(lightAngle) * 0.78, Math.sin(lightAngle) * 0.78, 0.62];
+            fieldUniforms.uShine.value = clamp(S.shine, 0, 2);
+            fieldUniforms.uContrast.value = clamp(S.contrast, 0.3, 3);
+            fieldUniforms.uInk.value = 0; /* transparent background, white marks */
+            fieldUniforms.uOpacity.value = clamp(S.opacity, 0, 1);
+            fieldUniforms.uFade.value = S.fade;
+            fieldUniforms.uFadeSize.value = clamp(S.fadeSize, 0.05, 1);
+            fieldUniforms.uAppear.value = appear;
+            fieldUniforms.tRipple.value = ripple && rippleLive ? ripple.read.textures[0] : blank;
+            fieldUniforms.uRipple.value = rippleLive ? 0.32 : 0;
+            renderer.render({ scene: fieldMesh, target: fieldTarget, frustumCull: false });
+
+            markUniforms.uOrigin.value = origin;
+            markUniforms.uPitch.value = [pitchX, pitchY];
+            markUniforms.uGrid.value = [cols, rows];
+            markUniforms.uPattern.value = S.pattern;
+            markUniforms.uMarkSize.value = clamp(S.markSize, 0.05, 1);
+            markUniforms.uStroke.value = Math.max(1.1 * dpr, pitchY * 0.08);
+            markUniforms.uColor.value = S.color;
+            markUniforms.uAccent.value = S.color.map(function (ch) { return ch + (1 - ch) * 0.55; });
+            markUniforms.uBackground.value = S.background;
+            renderer.render({ scene: markMesh, frustumCull: false });
+
+            dirty = false;
+            if (visible && (moving || introClock < 1 || rippleActive || dirty)) raf = requestAnimationFrame(frame);
+          }
+
+          function locate(e) {
+            var rect = container.getBoundingClientRect();
+            var x = e.clientX - rect.left;
+            var y = e.clientY - rect.top;
+            return { x: x, y: y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
+          }
+          function onPointerMove(e) {
+            var spot = locate(e);
+            pointer.x = spot.x;
+            pointer.y = spot.y;
+            if (spot.inside !== pointer.inside) pointer.placed = false;
+            pointer.inside = spot.inside;
+            if (spot.inside) start();
+          }
+          function onPointerDown(e) {
+            var spot = locate(e);
+            if (!spot.inside) return;
+            pointer.x = spot.x;
+            pointer.y = spot.y;
+            if (!pointer.inside) { pointer.lastX = spot.x; pointer.lastY = spot.y; }
+            pointer.inside = true;
+            pointer.burst = 1.2;
+            start();
+          }
+          function onPointerLeave() { pointer.inside = false; pointer.placed = false; start(); }
+          function onPointerOut(e) { if (!e.relatedTarget) onPointerLeave(); }
+          function onPointerUp(e) { if (e.pointerType === "touch") onPointerLeave(); }
+          function onVisibility() { if (!document.hidden) start(); }
+
+          window.addEventListener("pointermove", onPointerMove, { passive: true });
+          window.addEventListener("pointerdown", onPointerDown, { passive: true });
+          window.addEventListener("pointerout", onPointerOut, { passive: true });
+          window.addEventListener("pointerup", onPointerUp, { passive: true });
+          window.addEventListener("blur", onPointerLeave);
+          document.addEventListener("visibilitychange", onVisibility);
+
+          new ResizeObserver(resize).observe(container);
+          new IntersectionObserver(function (entries) {
+            visible = entries[0].isIntersecting;
+            start();
+          }).observe(container);
+
+          resize();
+        }
+
+        var layers = document.querySelectorAll("[data-pw]");
+        for (var i = 0; i < layers.length; i++) {
+          try {
+            createPatternWaves(layers[i], parseFloat(layers[i].getAttribute("data-pw-opacity")) || 0.6);
+          } catch (err) {
+            /* WebGL unavailable — the layer stays empty, page unchanged */
+          }
+        }
+      })();
+    </script>
+
+    <!-- ===== PatternWaves on the footer NEXA letters: clip the word's wave layer to the letter shapes ===== -->
+    <script>
+      (function () {
+        var word = document.getElementById("footWord");
+        var pw = document.getElementById("footWordPw");
+        if (!word || !pw) return;
+        var wrap = word.parentNode;
+
+        function buildMask() {
+          var w = wrap.clientWidth, h = wrap.clientHeight;
+          if (!w || !h) return;
+          var scale = 2;
+          var c = document.createElement("canvas");
+          c.width = Math.round(w * scale);
+          c.height = Math.round(h * scale);
+          var ctx = c.getContext("2d");
+          if (!ctx) return;
+          var cs = window.getComputedStyle(word);
+          var wrapRect = wrap.getBoundingClientRect();
+          var wordRect = word.getBoundingClientRect();
+          ctx.font = cs.fontWeight + " " + (parseFloat(cs.fontSize) * scale) + "px " + cs.fontFamily;
+          if ("letterSpacing" in ctx) {
+            var ls = parseFloat(cs.letterSpacing);
+            ctx.letterSpacing = (isNaN(ls) ? 0 : ls * scale) + "px";
+          }
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          /* wordRect includes the translateY(6%) sink, so the mask sits exactly on the real letters */
+          ctx.fillText("NEXA", (w * scale) / 2, (wordRect.top - wrapRect.top) * scale);
+          var url = "url(" + c.toDataURL("image/png") + ")";
+          pw.style.webkitMaskImage = url;
+          pw.style.maskImage = url;
+          pw.style.webkitMaskSize = "100% 100%";
+          pw.style.maskSize = "100% 100%";
+          pw.style.webkitMaskRepeat = "no-repeat";
+          pw.style.maskRepeat = "no-repeat";
+          pw.classList.add("masked");
+        }
+
+        var resizeTimer = null;
+        window.addEventListener("resize", function () {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(buildMask, 180);
+        });
+        window.addEventListener("load", buildMask);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMask);
+        requestAnimationFrame(buildMask);
+      })();
+    </script>
   </body>
 </html>

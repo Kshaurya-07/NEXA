@@ -34,7 +34,7 @@
         --font-b:Inter,system-ui,sans-serif;
         --font-m:"JetBrains Mono",ui-monospace,monospace;
       }
-      html{scroll-behavior:smooth}
+      html{scroll-behavior:smooth;scroll-padding-top:104px}
       body{
         margin:0;
         font-family:var(--font-b);
@@ -357,6 +357,9 @@
         display:flex;align-items:center;justify-content:center;
       }
       .orb svg{width:46px;height:46px}
+      /* value-card photo: fills the visual panel; oversized vertically so the
+         scroll parallax (JS, .value-img) never exposes an edge */
+      .value-img{position:absolute;left:0;top:-10%;z-index:1;width:100%;height:120%;object-fit:cover}
       .value-num{
         position:relative;z-index:3;margin:-19px auto 0;width:44px;height:38px;
         background:#26262a;color:#fff;border-radius:12px 12px 0 0;
@@ -1005,6 +1008,9 @@
         .bento{grid-template-columns:1fr 1fr}
         .b-tall{grid-row:auto}
         .duo{grid-template-columns:1fr}
+        /* stacked: the card is only as tall as its content, so give the heading
+           clearance below the absolutely-positioned chat icon (26px top + 64px) */
+        .cta-card{padding-top:112px}
         .secure-grid{grid-template-columns:repeat(2,1fr)}
         .case-slide{grid-template-columns:1fr}
         .case-img{min-height:250px}
@@ -1020,16 +1026,46 @@
         .hero{padding-top:118px}
         .hero-ctas{margin-top:64px}
         .demo-card{border-radius:40px;padding:24px 16px 22px}
-        .tl-line{left:24px}
-        .tl-row{grid-template-columns:48px 1fr;row-gap:12px}
-        .tl-node{grid-column:1;grid-row:1}
-        .tl-row .side-l,.tl-row .side-r{grid-column:2}
-        .tl-row .txt-l{text-align:left;padding-right:0}
-        .tl-row .txt-r{padding-left:0}
+        /* timeline: one clean column — node on the line, icon card and step
+           text stacked at full width beside it. Every cell is placed
+           explicitly: auto-placement used to drop the text into the narrow
+           node column (one word per line, headings clipped). */
+        .timeline{padding:10px 20px 0}
+        .tl-line{left:41px}
+        .tl-row{grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:14px;align-items:start;margin-bottom:36px}
+        .tl-node{grid-column:1;grid-row:1;justify-self:center}
+        .tl-row .tl-card{grid-column:2;grid-row:1;padding:20px}
+        .tl-row .tl-txt{grid-column:2;grid-row:2;align-self:start;text-align:left;padding:0}
         .faq-a p{padding-left:24px}
         .foot-cols{gap:36px}
         .eco-center{width:138px;height:138px;font-size:12px}
         .eco-center svg{width:28px;height:28px}
+        /* anchor jumps land below the compact pill, never under it */
+        html{scroll-padding-top:84px}
+        /* compact floating nav: smaller pill, clear of the content under it */
+        .nav{top:10px;gap:4px}
+        .nav-logo{width:44px;height:44px;border-radius:14px}
+        .nav-menu-btn{padding:8px 14px;min-height:40px;font-size:14px}
+        .nav-cta{padding:8px 12px;min-height:40px}
+        .nav-panel{min-width:0;width:min(260px,calc(100vw - 32px))}
+        /* longest hero word ("Intelligently") always fits the screen */
+        .hero h1{font-size:clamp(40px,11.6vw,104px)}
+        /* team cards stack vertically at full width — no sideways scrolling */
+        .team-nav{display:none}
+        .team-grid{flex-direction:column;overflow-x:visible;padding:24px 0 4px;gap:26px}
+        .team-grid>.team-card:first-child,.team-grid>.team-card:last-child{margin:0}
+        .team-card{flex:0 0 auto;width:100%}
+        .team-card.featured{flex-basis:auto}
+        /* roomier small-screen padding inside the big cards */
+        .case-body{padding:30px 24px 28px}
+        .price-banner{padding:28px 24px;border-radius:32px}
+        .price-banner .btn{margin-left:0}
+        .cta-card{padding-left:24px;padding-right:24px}
+        .final{padding-top:78px}
+        .final-card{padding:54px 16px 48px;border-radius:40px}
+        .final-in{padding:38px 22px;border-radius:30px}
+        .spin-badge{width:80px;height:80px;top:16px;right:16px}
+        .spin-badge .sb-logo{width:32px;height:32px;border-radius:9px}
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
@@ -1161,7 +1197,7 @@
         <div class="value-grid">
           <article class="value-card rv" data-tilt>
             <div class="value-visual">
-              <div class="orb"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3z" fill="#fff"/><path d="M18.6 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="#fff" opacity=".85"/></svg></div>
+              <img class="value-img" src="assets/value-students.webp" alt="Students seated in a university lecture hall during a class" width="1024" height="683" loading="lazy" />
             </div>
             <div class="value-num">01</div>
             <h3>Built Only for Students</h3>
@@ -1169,7 +1205,7 @@
           </article>
           <article class="value-card rv rv-d1" data-tilt>
             <div class="value-visual">
-              <div class="orb"><svg viewBox="0 0 24 24" fill="none"><path d="M12.8 3.5c.6 2.3-.4 4.8-2.3 6.5L6 14.5 4.8 9.9c-.3-1.1.1-2 .9-2.5 2-1.3 4.6-3 7.1-3.9z" fill="#fff"/><path d="M11.2 20.5c-2.3-.6-4.8.4-6.5 2.3L.2 18.3" stroke="#fff" stroke-width="0" fill="none"/><path d="M13.5 10.5l7-7c.4 3-.5 6.5-2.4 8.9-1.2 1.5-3 2.4-4.9 2.6l-2.1-2.1c.2-1 .9-1.9 2.4-2.4z" fill="#fff" opacity=".92"/><circle cx="15.8" cy="8.2" r="1.6" fill="#3a3a3e"/></svg></div>
+              <img class="value-img" src="assets/value-cloud.webp" alt="A smartphone linked to a glowing cloud and servers — cloud reasoning when online, an on-device engine when offline" width="1024" height="683" loading="lazy" />
             </div>
             <div class="value-num">02</div>
             <h3>Two Ways to Think</h3>
@@ -1177,7 +1213,7 @@
           </article>
           <article class="value-card rv rv-d2" data-tilt>
             <div class="value-visual">
-              <div class="orb"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="7.5" height="7.5" rx="2" fill="#fff"/><rect x="12.5" y="10" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/><rect x="4" y="2.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/><path d="M16.2 2.5v7.5M12.5 6.2h7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+              <img class="value-img" src="assets/value-privacy.webp" alt="A shield with a padlock at its centre — student data protected by design" width="900" height="900" loading="lazy" />
             </div>
             <div class="value-num">03</div>
             <h3>Privacy by Design</h3>
@@ -1860,7 +1896,7 @@
 
         /* ---------- 3d scroll depth: sections tilt in perspective as they travel ---------- */
         var s3dBlocks = document.querySelectorAll("section.sec, section.final, footer");
-        var orbs = document.querySelectorAll(".orb");
+        var orbs = document.querySelectorAll(".value-img");
         /* One scroll frame = one read phase (every getBoundingClientRect) followed by
            one write phase (every style change). The old order interleaved them, so the
            browser was forced into a synchronous layout reflow between each effect —
@@ -1874,7 +1910,14 @@
           var tlR = tl.getBoundingClientRect();
           var secT = [], orbT = [];
           if (!reduced) {
+            /* The whole-section tilt is a wide-screen effect: on a phone the
+               sections are several viewports tall, so a rotateX around the
+               section centre projects its heading over the previous section —
+               the overlap seen in the 01:53 screenshots. Narrow screens get a
+               flat, clean stack instead (null entries clear any stale tilt). */
+            var tiltOn = window.innerWidth > 1020;
             for (i = 0; i < s3dBlocks.length; i++) {
+              if (!tiltOn) { secT.push(null); continue; }
               r = s3dBlocks[i].getBoundingClientRect();
               if (r.bottom < -260 || r.top > vh + 260) { secT.push(null); continue; }
               off = (r.top + r.height / 2 - vh / 2) / vh;

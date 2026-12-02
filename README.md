@@ -4,18 +4,23 @@ A mobile-first student assistant platform for academic life, powered by NIA (Nex
 
 > Less remembering. Less searching. Less switching. More doing.
 
+**Live site:** https://nexa-liard-seven.vercel.app
+
+**Current release:** v1.2.0 (build 2026.10) · Android 9.0+ · Free for students · Zero ad tech
+
 ## Table of Contents
 
 - [Overview](#overview)
 - [NEXA and NIA](#nexa-and-nia)
 - [Features](#features)
+- [The Landing Page](#the-landing-page)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Deployment](#deployment)
+- [Team](#team)
 - [Contributing](#contributing)
 - [License](#license)
-- [Author](#author)
 
 ## Overview
 
@@ -58,85 +63,80 @@ NEXA covers 14 areas of student life in one platform:
 13. **Search across emails, notes, tasks, and timetables** — one search across the whole platform.
 14. **Proactive notifications** — timely, non-intrusive alerts, such as a class starting in ten minutes.
 
-The site also includes an interactive 7-stage user journey with live sandboxes, a floating assistant widget, a 3D-style cockpit presentation, a timetable OCR simulator, a live bill splitter, task completion views, and a canvas-based background environment.
+## The Landing Page
+
+The live site at https://nexa-liard-seven.vercel.app presents NEXA and NIA, including:
+
+- **11 NIA abilities** with interactive phone previews — ask NIA anything, notice distillation, attendance intelligence, and more.
+- **An 8-minute app demo video** walking through the real NEXA app.
+- **Four "What NEXA Handles" scenarios** — attendance margin, circular distillation, bill splitting, and finding a study window.
+- **Pricing** — free for every student, on-device and with NIA Cloud (student pilot).
+- **Team, testimonials, and FAQ** sections.
 
 ## Tech Stack
 
+The site is a single static page — no framework, no build step, and no `package.json`:
+
 | Category | Technology |
 | --- | --- |
-| Frontend framework | React 18.3 |
-| Build tool | Vite 5.4 |
-| Styling | Tailwind CSS 3.4.17 |
-| Graphics | HTML5 Canvas 2D, with custom 3D projection |
-| Icons | Lucide React 0.475 |
-| Effects | canvas-confetti 1.9 |
-| Typography | Syncopate, JetBrains Mono / Space Mono |
+| Markup | Single self-contained `index.html` (styles and scripts inline) |
+| Media | WebP images and an MP4 demo video in `assets/` |
+| Hosting | Vercel (static) |
 
-NEXA was built by Team Glitchers: https://github.com/kunal4060/GLITCHERS
+The previous React and Vite version of the site is preserved on the `backup/react-site` branch.
 
 ## Project Structure
 
-The project is a Vite and React application.
-
 ```text
 NEXA/
-├── public/
-│   ├── ai_gem_symbol.png
+├── index.html
+├── assets/
+│   ├── logo.webp
+│   ├── logo-mark.webp
+│   ├── value-students.webp
+│   ├── value-cloud.webp
+│   ├── value-privacy.webp
+│   ├── case-attendance.webp
+│   ├── case-circular.webp
+│   ├── case-dinner-split.webp
+│   ├── case-study-window.webp
+│   ├── demo-video.mp4
+│   ├── demo-poster.jpg
+│   ├── hero-blob.jpg
 │   ├── favicon.png
-│   └── logo.png
-├── src/
-│   ├── assets/
-│   │   ├── ai_gem_symbol.png
-│   │   └── logo.png
-│   ├── components/
-│   │   ├── shared/
-│   │   │   ├── BackgroundNetwork.jsx
-│   │   │   └── Card3D.jsx
-│   │   └── (hero, NIA, feature, journey, contact, download, and navigation sections)
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── package.json
-├── tailwind.config.js
-├── vite.config.js
-└── README.md
+│   └── apple-touch-icon.png
+├── README.md
+└── .gitignore
 ```
-
-The components cover the hero and NIA sections, the feature showcase with interactive modals, the 7-stage user journey, contact and download sections, and navigation and footer, with shared canvas-background and 3D-card components.
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18 or higher
-- npm or yarn
-
-### Installation
+There is nothing to install and no build step. To view the site locally:
 
 ```bash
 git clone https://github.com/Kshaurya-07/NEXA.git
 cd NEXA
-npm install
-npm run dev
 ```
 
-Follow the terminal output for the local development address.
-
-### Production build and preview
+Then open `index.html` in a browser, or serve the folder with any static file server, for example:
 
 ```bash
-npm run build
-npm run preview
+python3 -m http.server
 ```
 
 ## Deployment
 
-NEXA deploys as a static site. The standard build output is used on Render, Vercel, and Netlify:
+The site deploys as a static site on Vercel only, straight from the `main` branch. There is no build command and no publish directory to configure — the repository root is served as-is.
 
-- Build command: `npm install && npm run build`
-- Publish directory: `./dist`
+Render is no longer used for this site.
 
-For Render, the service is named `nexa-website` (see `render.yaml`) and uses the `main` branch. The static site rewrites all routes to `/index.html`, so client-side routing works on refresh and deep links. For Vercel and Netlify, use the platform’s import flow for this repository with the same build and publish settings.
+## Team
+
+NEXA was created and designed by **Team Glitchers** — https://github.com/kunal4060/GLITCHERS
+
+- **Kunal Ugale** — Founder & Lead Creator
+- **Harsh Vardhan** — Co-Founder & Co-Creator (on-device runtime)
+- **Kumar Shaurya** — Co-Founder & UI/UX Designer, webpage designer — https://github.com/Kshaurya-07
 
 ## Contributing
 
@@ -144,8 +144,4 @@ Issues and pull requests are welcome. Please keep changes focused, and avoid add
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file in the repository for details.
-
-## Author
-
-Kumar Shaurya — https://github.com/Kshaurya-07
+This project is released under the MIT License.
